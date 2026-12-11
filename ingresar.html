@@ -3,20 +3,55 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
   <title>Ingresar · Protección Vegetal</title>
-  <link rel="stylesheet" href="portal.css?v=accesos-1">
+  <link rel="stylesheet" href="portal.css?v=portada-9">
+  <link rel="stylesheet" href="cuenta.css?v=1">
+  <script src="cuenta-config.js?v=1" defer></script>
+  <script src="cuenta.js?v=1" defer></script>
 </head>
-<body class="pv-pagina-ingreso">
-  <header><div class="mast"><nav class="wrap" aria-label="Navegación principal">
+<body class="pv-pagina-ingreso pv-cuenta">
+  <header class="mast"><nav class="wrap" aria-label="Navegación principal">
     <a href="index.html#inicio" class="brand" aria-label="Volver al inicio de Protección Vegetal"><img class="mark" src="imagenes/proteccion-vegetal.svg?v=3#encabezado" width="40" height="40" alt=""><span class="nombre-pv">Protección Vegetal</span></a>
-  </nav></div></header>
-  <main class="wrap">
-    <section class="pv-ingreso-panel" aria-labelledby="pv-ingreso-titulo">
-      <div class="eyebrow">Protección Vegetal</div>
-      <h1 id="pv-ingreso-titulo">Ingresar</h1>
-      <p>El acceso para usuarios todavía no está habilitado. La información de la página se puede consultar sin cuenta.</p>
-      <a class="cta" href="index.html#inicio">Volver a la portada</a>
+    <a class="pv-cuenta-volver" href="index.html#inicio">Volver a la portada</a>
+  </nav></header>
+  <main class="wrap pv-cuenta-grid">
+    <section class="pv-cuenta-intro" aria-labelledby="pv-cuenta-titulo">
+      <span class="pv-cuenta-etiqueta">FACULTAD DE CIENCIAS AGRARIAS · UNNE</span>
+      <h1 id="pv-cuenta-titulo">Tu cuenta de<br>Protección Vegetal</h1>
+      <p>Ingresá con un código enviado a tu correo. No necesitás crear ni recordar una contraseña.</p>
+    </section>
+    <section class="pv-cuenta-panel" aria-labelledby="pv-cuenta-modo">
+      <div class="pv-cuenta-opciones" role="group" aria-label="Elegir tipo de acceso">
+        <button type="button" data-modo="ingreso" aria-pressed="true">Ingresar</button>
+        <button type="button" data-modo="registro" aria-pressed="false">Crear cuenta</button>
+      </div>
+      <h2 id="pv-cuenta-modo">Ingresar</h2>
+      <p class="pv-cuenta-ayuda" id="pv-cuenta-ayuda">Si ya tenés una cuenta, ingresá tu correo para recibir un código.</p>
+      <p class="pv-cuenta-aviso" id="pv-cuenta-aviso">El acceso con cuenta todavía no está habilitado. Podés consultar el sitio sin registrarte.</p>
+      <noscript><p>Necesitás JavaScript para usar el acceso con cuenta.</p></noscript>
+      <form id="pv-cuenta-correo" method="post">
+        <fieldset disabled>
+          <label for="pv-correo">Correo electrónico</label>
+          <input id="pv-correo" type="email" inputmode="email" autocomplete="email" placeholder="nombre@ejemplo.com" maxlength="254" required>
+          <button class="pv-cuenta-accion" type="submit">Enviar código</button>
+        </fieldset>
+      </form>
+      <form id="pv-cuenta-codigo" method="post" hidden>
+        <fieldset disabled>
+          <label for="pv-codigo">Código de 6 dígitos</label>
+          <input id="pv-codigo" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" required>
+          <button class="pv-cuenta-accion" type="submit">Verificar código</button>
+          <button class="pv-cuenta-secundaria" type="button" id="pv-cuenta-editar">Cambiar correo o pedir otro código</button>
+        </fieldset>
+      </form>
+      <div id="pv-cuenta-sesion" hidden>
+        <p id="pv-cuenta-identidad"></p>
+        <button class="pv-cuenta-accion" type="button" id="pv-cuenta-salir">Cerrar sesión</button>
+      </div>
+      <div id="pv-cuenta-estado" class="pv-cuenta-estado" role="status" aria-live="polite"></div>
     </section>
   </main>
+  <footer class="pv-cuenta-pie"><div class="wrap">© 2026 Protección Vegetal · UNNE – FCA</div></footer>
 </body>
 </html>
