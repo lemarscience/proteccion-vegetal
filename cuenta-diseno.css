@@ -1,0 +1,36 @@
+.acceso{display:flex;flex-direction:column;min-height:100dvh;background:#eef5f1;color:#173f35}
+.acceso [hidden]{display:none!important}
+.acceso .mast nav{min-height:68px}
+.acceso-volver{font-size:.85rem;font-weight:650;color:#1c5846}
+.acceso-volver:hover,.acceso-ayuda a:hover{text-decoration:underline}
+.acceso-marco{flex:1;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1fr);gap:14px;align-content:center;max-width:1000px;padding:clamp(18px,5vh,48px) 0}
+.acceso-marca{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:360px;border-radius:16px;padding:clamp(23px,4.4vw,47px);overflow:hidden;isolation:isolate;background:#173f35;color:#f6fbf6}
+.acceso-marca::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 100% 5%,#315f50,transparent 66%),repeating-linear-gradient(0deg,#e3f2d910 0 1px,transparent 1px 33px);mask-image:linear-gradient(135deg,transparent 8%,#000 52%);pointer-events:none}
+.acceso-marca p{margin:0}
+.acceso-etiqueta{color:#dceab6;font-size:.72rem;font-weight:750;letter-spacing:.15em}
+.acceso-marca .acceso-titulo-marca{margin:12px 0;font-size:clamp(2.1rem,5.4vw,4.1rem);font-weight:720;letter-spacing:-.065em;line-height:.98}
+.acceso-marca-contenido p:last-child{color:#d9ebe1;font-size:.93rem;line-height:1.5}
+.acceso-marca .acceso-marca-pie{margin-top:24px;color:#b8d7c9;font-size:.77rem;line-height:1.55}
+.acceso-panel{min-width:0;padding:clamp(17px,3vw,32px);border:1px solid #d5e4dc;border-radius:16px;background:#fff;box-shadow:0 12px 30px #173f350b}
+.acceso-aviso{display:flex;align-items:flex-start;gap:8px;padding:9px 11px;border:1px solid #d7e9de;border-radius:8px;background:#f1f8f3;color:#3b5e50}
+.acceso-aviso svg{flex:none;margin-top:2px}
+.acceso-aviso p{margin:0;font-size:.78rem;line-height:1.4}
+.acceso-panel h1{font-size:clamp(1.68rem,3.4vw,2.2rem);letter-spacing:-.045em;line-height:1.1;margin:18px 0 6px}
+.acceso-bajada{color:#4c675d;margin:0 0 15px;font-size:.9rem;line-height:1.45}
+.acceso-campos{margin:0;padding:0;border:0;min-width:0;display:grid;gap:11px}
+.acceso-campos-dobles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.acceso-ancho{grid-column:1/-1}
+.acceso-campo{min-width:0;display:grid;gap:5px}
+.acceso-campo label{font-size:.83rem;font-weight:680}
+.acceso-campo input{width:100%;min-width:0;min-height:41px;padding:8px 10px;border:1px solid #c3d7cb;border-radius:7px;background:#f8fbf9;color:#23483b;font:inherit;font-size:.88rem}
+.acceso-campo input::placeholder{color:#546c62;opacity:1}
+.acceso-campo input:disabled{opacity:1;-webkit-text-fill-color:#546c62;cursor:not-allowed}
+.acceso-accion{width:100%;min-height:43px;padding:8px 10px;margin-top:2px;border:0;border-radius:7px;background:#225947;color:#fff;font:inherit;font-weight:700}
+.acceso-accion:disabled{background:#d5e5db;color:#2c4e41;cursor:not-allowed}
+.acceso-ayuda{border-top:1px solid #e2eee7;padding-top:10px;margin-top:15px;font-size:.83rem;line-height:1.5}
+.acceso-ayuda p{margin:0 0 5px}
+.acceso-ayuda a{color:#145a45;font-weight:700;text-underline-offset:3px}
+.acceso-pie{padding:9px 0;background:#edf6f2;border-top:1px solid #b7d3c9;color:#3c6257;font-size:.75rem}
+.acceso-pie .wrap{display:block;min-height:0;text-align:center}
+@media(max-width:690px){.acceso-marco{grid-template-columns:minmax(0,1fr);gap:9px;padding-block:13px}.acceso-marca{min-height:0;padding:17px 20px}.acceso-marca .acceso-titulo-marca{font-size:2rem;margin-block:6px}.acceso-titulo-marca br{display:none}.acceso-titulo-marca br::after{content:" "}.acceso-marca .acceso-marca-pie{display:none}.acceso .mast nav{min-height:55px}.acceso .brand{font-size:1.05rem;gap:6px}.acceso .brand .mark{width:30px}.acceso-volver{font-size:.72rem}}
+@media(max-width:365px){.acceso-campos-dobles{grid-template-columns:minmax(0,1fr)}.acceso-ayuda a{display:inline-block}}

@@ -4,54 +4,83 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'">
   <title>Ingresar · Protección Vegetal</title>
-  <link rel="stylesheet" href="portal.css?v=portada-9">
-  <link rel="stylesheet" href="cuenta.css?v=1">
-  <script src="cuenta-config.js?v=1" defer></script>
-  <script src="cuenta.js?v=1" defer></script>
+  <link rel="stylesheet" href="portal.css?v=portada-10">
+  <link rel="stylesheet" href="cuenta-diseno.css?v=1">
+  <script src="cuenta-diseno.js?v=1" defer></script>
 </head>
-<body class="pv-pagina-ingreso pv-cuenta">
+<body class="pv-pagina-ingreso acceso">
   <header class="mast"><nav class="wrap" aria-label="Navegación principal">
-    <a href="index.html#inicio" class="brand" aria-label="Volver al inicio de Protección Vegetal"><img class="mark" src="imagenes/proteccion-vegetal.svg?v=3#encabezado" width="40" height="40" alt=""><span class="nombre-pv">Protección Vegetal</span></a>
-    <a class="pv-cuenta-volver" href="index.html#inicio">Volver a la portada</a>
+    <a class="brand" href="index.html#inicio" aria-label="Volver a Protección Vegetal">
+      <img class="mark" src="imagenes/proteccion-vegetal.svg?v=3#encabezado" width="40" height="40" alt="">
+      <span>Protección Vegetal</span>
+    </a>
+    <a class="acceso-volver" href="index.html#inicio"><span aria-hidden="true">←</span> Volver a la portada</a>
   </nav></header>
-  <main class="wrap pv-cuenta-grid">
-    <section class="pv-cuenta-intro" aria-labelledby="pv-cuenta-titulo">
-      <span class="pv-cuenta-etiqueta">FACULTAD DE CIENCIAS AGRARIAS · UNNE</span>
-      <h1 id="pv-cuenta-titulo">Tu cuenta de<br>Protección Vegetal</h1>
-      <p>Ingresá con un código enviado a tu correo. No necesitás crear ni recordar una contraseña.</p>
-    </section>
-    <section class="pv-cuenta-panel" aria-labelledby="pv-cuenta-modo">
-      <div class="pv-cuenta-opciones" role="group" aria-label="Elegir tipo de acceso">
-        <button type="button" data-modo="ingreso" aria-pressed="true">Ingresar</button>
-        <button type="button" data-modo="registro" aria-pressed="false">Crear cuenta</button>
+  <main class="wrap acceso-marco">
+    <aside class="acceso-marca">
+      <div class="acceso-marca-contenido">
+        <p class="acceso-etiqueta">FCA · UNNE</p>
+        <p class="acceso-titulo-marca">Protección<br> Vegetal</p>
+        <p>Portal del Departamento de Protección Vegetal.</p>
       </div>
-      <h2 id="pv-cuenta-modo">Ingresar</h2>
-      <p class="pv-cuenta-ayuda" id="pv-cuenta-ayuda">Si ya tenés una cuenta, ingresá tu correo para recibir un código.</p>
-      <p class="pv-cuenta-aviso" id="pv-cuenta-aviso">El acceso con cuenta todavía no está habilitado. Podés consultar el sitio sin registrarte.</p>
-      <noscript><p>Necesitás JavaScript para usar el acceso con cuenta.</p></noscript>
-      <form id="pv-cuenta-correo" method="post">
-        <fieldset disabled>
-          <label for="pv-correo">Correo electrónico</label>
-          <input id="pv-correo" type="email" inputmode="email" autocomplete="email" placeholder="nombre@ejemplo.com" maxlength="254" required>
-          <button class="pv-cuenta-accion" type="submit">Enviar código</button>
-        </fieldset>
-      </form>
-      <form id="pv-cuenta-codigo" method="post" hidden>
-        <fieldset disabled>
-          <label for="pv-codigo">Código de 6 dígitos</label>
-          <input id="pv-codigo" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" required>
-          <button class="pv-cuenta-accion" type="submit">Verificar código</button>
-          <button class="pv-cuenta-secundaria" type="button" id="pv-cuenta-editar">Cambiar correo o pedir otro código</button>
-        </fieldset>
-      </form>
-      <div id="pv-cuenta-sesion" hidden>
-        <p id="pv-cuenta-identidad"></p>
-        <button class="pv-cuenta-accion" type="button" id="pv-cuenta-salir">Cerrar sesión</button>
-      </div>
-      <div id="pv-cuenta-estado" class="pv-cuenta-estado" role="status" aria-live="polite"></div>
-    </section>
+      <p class="acceso-marca-pie">Facultad de Ciencias Agrarias<br>Universidad Nacional del Nordeste</p>
+    </aside>
+    <div class="acceso-panel">
+      <div class="acceso-aviso"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><p><strong>Vista previa</strong> · Las cuentas todavía no están habilitadas. Esta página no guarda ni envía datos.</p></div>
+      <section data-vista="ingresar" aria-labelledby="acceso-login-titulo">
+        <h1 id="acceso-login-titulo" tabindex="-1">Ingresar</h1>
+        <p class="acceso-bajada">Usá tu nombre de usuario o tu correo electrónico.</p>
+        <form method="post" autocomplete="off">
+          <fieldset disabled class="acceso-campos">
+            <div class="acceso-campo"><label for="acceso-identificador">Usuario o correo</label><input id="acceso-identificador" type="text" autocomplete="username" placeholder="Tu usuario o correo"></div>
+            <div class="acceso-campo"><label for="acceso-clave">Contraseña</label><input id="acceso-clave" type="password" autocomplete="current-password" placeholder="Tu contraseña"></div>
+            <button type="button" class="acceso-accion">Ingresar</button>
+          </fieldset>
+        </form>
+        <div class="acceso-ayuda" aria-label="Opciones de cuenta">
+          <p>¿No tenés cuenta? <a href="#registro">Registrate</a></p>
+          <p><a href="#recuperar-contrasena">Olvidé mi contraseña</a><span aria-hidden="true"> · </span><a href="#recuperar-usuario">Olvidé mi usuario</a></p>
+        </div>
+      </section>
+      <section data-vista="registro" aria-labelledby="acceso-registro-titulo" hidden>
+        <h1 id="acceso-registro-titulo" tabindex="-1">Crear cuenta</h1>
+        <p class="acceso-bajada">Completá tus datos para registrarte. La institución es opcional.</p>
+        <form method="post" autocomplete="off">
+          <fieldset disabled class="acceso-campos acceso-campos-dobles">
+            <div class="acceso-campo"><label for="registro-nombre">Nombre</label><input id="registro-nombre" type="text" autocomplete="given-name" placeholder="Tu nombre"></div>
+            <div class="acceso-campo"><label for="registro-apellido">Apellido</label><input id="registro-apellido" type="text" autocomplete="family-name" placeholder="Tu apellido"></div>
+            <div class="acceso-campo"><label for="registro-usuario">Nombre de usuario</label><input id="registro-usuario" type="text" autocomplete="username" placeholder="Ej. tu.usuario"></div>
+            <div class="acceso-campo"><label for="registro-correo">Correo electrónico</label><input id="registro-correo" type="email" autocomplete="email" placeholder="nombre@ejemplo.com"></div>
+            <div class="acceso-campo"><label for="registro-clave">Contraseña</label><input id="registro-clave" type="password" autocomplete="new-password" placeholder="Creá una contraseña"></div>
+            <div class="acceso-campo"><label for="registro-confirmacion">Confirmar contraseña</label><input id="registro-confirmacion" type="password" autocomplete="new-password" placeholder="Repetí la contraseña"></div>
+            <div class="acceso-ancho"><div class="acceso-campo"><label for="registro-institucion">Institución (opcional)</label><input id="registro-institucion" type="text" autocomplete="organization" placeholder="Universidad, organismo u otra institución"></div></div>
+            <button type="button" class="acceso-accion acceso-ancho">Crear cuenta</button>
+          </fieldset>
+        </form>
+        <div class="acceso-ayuda"><p>¿Ya tenés cuenta? <a href="#ingresar">Ingresá</a></p></div>
+      </section>
+      <section data-vista="recuperar-contrasena" aria-labelledby="acceso-clave-titulo" hidden>
+        <h1 id="acceso-clave-titulo" tabindex="-1">Recuperar contraseña</h1>
+        <p class="acceso-bajada">Usá el correo con el que te registraste para pedir un enlace de recuperación.</p>
+        <form method="post" autocomplete="off"><fieldset disabled class="acceso-campos">
+          <div class="acceso-campo"><label for="recuperar-clave-correo">Correo electrónico</label><input id="recuperar-clave-correo" type="email" autocomplete="email" placeholder="nombre@ejemplo.com"></div>
+          <button type="button" class="acceso-accion">Enviar enlace de recuperación</button>
+        </fieldset></form>
+        <div class="acceso-ayuda"><p><a href="#ingresar">Volver a ingresar</a></p></div>
+      </section>
+      <section data-vista="recuperar-usuario" aria-labelledby="acceso-usuario-titulo" hidden>
+        <h1 id="acceso-usuario-titulo" tabindex="-1">Recuperar usuario</h1>
+        <p class="acceso-bajada">Usá el correo con el que te registraste para pedir un recordatorio de tu usuario.</p>
+        <form method="post" autocomplete="off"><fieldset disabled class="acceso-campos">
+          <div class="acceso-campo"><label for="recuperar-usuario-correo">Correo electrónico</label><input id="recuperar-usuario-correo" type="email" autocomplete="email" placeholder="nombre@ejemplo.com"></div>
+          <button type="button" class="acceso-accion">Pedir recordatorio</button>
+        </fieldset></form>
+        <div class="acceso-ayuda"><p><a href="#ingresar">Volver a ingresar</a></p></div>
+      </section>
+    </div>
   </main>
-  <footer class="pv-cuenta-pie"><div class="wrap">© 2026 Protección Vegetal · UNNE – FCA</div></footer>
+  <footer class="acceso-pie"><div class="wrap">© 2026 Protección Vegetal · UNNE – FCA</div></footer>
 </body>
 </html>

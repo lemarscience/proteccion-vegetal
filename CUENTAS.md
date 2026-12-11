@@ -1,12 +1,12 @@
-# Cuentas de Protección Vegetal
+# Diseño de cuentas de Protección Vegetal
 
-La interfaz usa un código de seis dígitos por correo y no solicita contraseñas. Sin configuración, los formularios permanecen deshabilitados y no hacen solicitudes. El sitio y sus subpáginas siguen siendo públicos.
+La página `ingresar.html` presenta el siguiente diseño, aún **sin autenticación activa**:
+- Ingresar con usuario o correo y contraseña.
+- Registrarse con nombre, apellido, usuario, correo, contraseña, confirmación e institución opcional.
+- Recuperar contraseña o usuario por correo.
 
-## Activar con un proyecto de Supabase autorizado
+Los campos y las acciones están deshabilitados y la página no transmite datos. El prototipo anterior por código de correo, `cuenta.js` y `cuenta-config.js`, se conserva en el repositorio como referencia y no se carga en esta vista.
 
-1. Habilitar Auth por correo y permitir altas en el proyecto de la organización. Configurar el correo de producción (SMTP) y los límites de envío para el público autorizado.
-2. Usar la [guía oficial de códigos por correo](https://supabase.com/docs/guides/auth/auth-email-passwordless). Configurar las plantillas Magic Link y Confirm signup con `{{ .Token }}` (no el enlace de confirmación) y comprobar que entreguen seis dígitos. Configurar la URL del sitio en el proyecto.
-3. Poner la URL `https://<ref>.supabase.co` y la clave pública `sb_publishable_…` en `cuenta-config.js`. No incluir en este repositorio claves secretas ni `service_role`.
-4. Probar alta, ingreso, código vencido, límites y cierre de sesión con correos de prueba autorizados antes de anunciarlo. Si se agregan datos privados, exigir autorización en el backend (incluida RLS cuando corresponda); no protegerlos solo con HTML.
+## Para activar este diseño
 
-La versión actual no persiste tokens, correos ni códigos en almacenamiento del navegador. Al recargar o salir de la subpágina se pierde la sesión de esta interfaz.
+Conectar un proveedor de autenticación y crear un servicio del lado del servidor que resuelva los nombres de usuario sin exponer la lista de correos. Aplicar controles de acceso, verificación de correo, límites de intentos y respuestas que no revelen si una cuenta existe. Configurar el flujo de recuperación y probarlo con una cuenta autorizada. El nombre de usuario y la institución nunca determinan privilegios. No guardar ni enviar contraseñas a través de GitHub Pages sin el proveedor. No incluir claves secretas en Git.
