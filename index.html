@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Protección Vegetal · FCA UNNE</title><link rel="stylesheet" href="portal.css?v=portada-8"><link rel="stylesheet" href="tagolab-mini.css?v=3"><script src="tagolab-mini.js?v=4" defer></script></head><body class="portada"><div class="intro-pv" aria-hidden="true">
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Protección Vegetal · FCA UNNE</title><link rel="stylesheet" href="portal.css?v=portada-9"><link rel="stylesheet" href="tagolab-mini.css?v=3"><script src="tagolab-mini.js?v=4" defer></script></head><body class="portada"><div class="intro-pv" aria-hidden="true">
   <div class="intro-pv-marca">
     <div class="intro-pv-emblema"><img src="imagenes/proteccion-vegetal.svg?v=3" alt="" width="104" height="104"></div>
     <div class="nombre-pv"><span>Protección</span> <span>Vegetal</span></div>
@@ -42,6 +42,26 @@
   <a href="https://www.agr.unne.edu.ar/index.php/comunidad/servicios-a-terceros">Servicios</a>
 </div></nav></main>
 <footer class="pv-pie"><div class="wrap">
-  <p>© 2026 Protección Vegetal <span>· UNNE – FCA</span></p>
-  <a href="https://www.agr.unne.edu.ar/index.php/institucional/contacto">Contacto</a>
-</div></footer><script src="carrusel.js?v=4"></script></body></html>
+  <div class="pv-pie-creditos">
+    <p>Universidad Nacional del Nordeste <span class="pv-pie-punto" aria-hidden="true"></span> Facultad de Ciencias Agrarias</p>
+    <p>© 2026 Protección Vegetal · UNNE – FCA</p>
+  </div>
+  <button class="pv-contacto-abrir" type="button" aria-haspopup="dialog" aria-controls="pv-contacto"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a7 7 0 0 1-7 7H8l-4 2v-5a7 7 0 0 1 6-11h3a7 7 0 0 1 7 7Z"/></svg>Contacto</button>
+</div></footer>
+<dialog id="pv-contacto" class="pv-contacto" aria-labelledby="pv-contacto-titulo" aria-describedby="pv-contacto-modo">
+  <header class="pv-contacto-cabecera">
+    <div><h2 id="pv-contacto-titulo">Contacto</h2><p id="pv-contacto-modo">Guía de contacto · FCA UNNE</p></div>
+    <form method="dialog"><button type="submit" aria-label="Cerrar contacto" autofocus>×</button></form>
+  </header>
+  <div class="pv-contacto-contenido">
+    <p class="pv-burbuja">Hola. Elegí un tema y te muestro el área de la Facultad que podés contactar.</p>
+    <div class="pv-contacto-temas" role="group" aria-label="Motivo de consulta">
+      <button type="button" data-tema="alumnado" aria-pressed="false">Pasantías y tesis</button>
+      <button type="button" data-tema="extension" aria-pressed="false">Servicios</button>
+      <button type="button" data-tema="investigacion" aria-pressed="false">Investigación</button>
+      <button type="button" data-tema="sede" aria-pressed="false">Ubicación</button>
+    </div>
+    <div class="pv-contacto-respuesta" role="status" aria-live="polite" aria-atomic="true"></div>
+    <p class="pv-contacto-nota">No es un chat en vivo y no envía mensajes.</p>
+  </div>
+</dialog><script src="carrusel.js?v=4"></script><script src="contacto.js?v=1"></script></body></html>
