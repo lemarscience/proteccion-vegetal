@@ -5,7 +5,7 @@ const trabajos = [
     "detalleAnio": "Año del ensayo",
     "cultivo": "Algodón",
     "producto": "Bioestimulantes",
-    "url": "https://lemarscience.github.io/biocotton/"
+    "url": "https://lemarscience.github.io/biocotton/?origen=proteccion-vegetal"
   },
   {
     "titulo": "Evaluación de los efectos de fitosanitarios no convencionales para el control y prevención de enfermedades en maíz",
