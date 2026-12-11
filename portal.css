@@ -415,3 +415,54 @@ button:focus-visible{outline:3px solid #f5c064;outline-offset:-4px}
   @keyframes tagolab-luz-portada{0%{offset-distance:0%;opacity:0}6%,46%{opacity:1}54%,100%{offset-distance:100%;opacity:0}}
 }
 
+/* Accesos de la portada y pantalla de ingreso. */
+.pv-ingresar {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  flex: 0 0 auto; min-height: 44px; padding: 0 13px;
+  border: 1px solid #d2e5db; border-radius: 8px; background: #163d32; color: #fff;
+  font-size: .88rem; font-weight: 650; white-space: nowrap;
+}
+.pv-ingresar:hover { background: #245a48; }
+.pv-ingresar .pv-icon { width: 17px; height: 17px; }
+@media (min-width: 701px) {
+  .portada .mast nav { display: grid; grid-template-columns: auto minmax(0,1fr) auto auto; gap: clamp(8px, 2vw, 25px); }
+  .portada .mast nav .links { justify-content: center; }
+}
+@media (max-width: 700px) {
+  .portada .mast nav .links { grid-column: 1; row-gap: 5px; column-gap: 12px; flex-wrap: wrap; }
+  .portada .pv-ingresar { grid-column: 2; grid-row: 2; justify-self: end; }
+}
+.portada .carrusel-escena { min-block-size: clamp(19rem, 47dvh, 34rem); }
+.pv-accesos { padding: clamp(20px, 4vw, 42px) 0; background: #f1f6ee; border-top: 1px solid #dbe8de; }
+.pv-accesos h2 {
+  margin: 0 0 15px; font-size: clamp(1.2rem, 2.35vw, 1.7rem);
+  font-weight: 700; letter-spacing: -.025em; text-transform: none; color: #183f38;
+}
+.pv-tarjetas {
+  display: grid; grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: 12px; list-style: none; padding: 0; margin: 0;
+}
+.pv-tarjetas > li { min-width: 0; }
+.pv-tarjeta {
+  position: relative; display: flex; flex-direction: column; gap: 5px;
+  height: 100%; min-height: 110px; padding: 13px; border: 1px solid #d9e5da;
+  border-radius: 10px; background: #fff; color: #163d32;
+}
+.pv-tarjeta-enlace:hover { border-color: #9fbca9; background: #fafff9; }
+.pv-card-arrow { position: absolute; inset-inline-end: 12px; inset-block-start: 10px; color: #476e5e; }
+.pv-tarjeta-titulo { margin-top: 4px; font-size: .98rem; font-weight: 700; }
+.pv-tarjeta-descripcion { font-size: .83rem; color: #476257; line-height: 1.35; }
+.pv-herramientas-enlaces { display: flex; flex-wrap: wrap; gap: 5px 10px; }
+.pv-herramientas-enlaces a { font-size: .84rem; color: #185e47; text-decoration: underline; text-underline-offset: 3px; padding-block: 3px; }
+.pv-herramientas-enlaces a:hover { color: #1c392b; }
+@media (max-width: 940px) { .pv-tarjetas { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media (max-width: 570px) { .pv-tarjetas { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+.pv-pagina-ingreso { min-height: 100dvh; background: #f1f6ee; }
+.pv-pagina-ingreso .mast { border-bottom: 1px solid #dbe8de; }
+.pv-ingreso-panel {
+  max-width: 35rem; margin: clamp(32px, 9vh, 80px) auto; padding: clamp(21px, 6vw, 42px);
+  border: 1px solid #d9e5da; border-radius: 12px; background: #fff; color: #163d32;
+}
+.pv-ingreso-panel .eyebrow { color: #476e5e; }
+.pv-ingreso-panel h1 { margin: 10px 0; font-size: clamp(2rem, 6vw, 2.85rem); line-height: 1.1; letter-spacing: -.04em; }
+.pv-ingreso-panel p { margin: 0 0 15px; max-width: 42ch; line-height: 1.5; }
