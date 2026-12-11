@@ -9,7 +9,8 @@ const preference = matchMedia('(prefers-reduced-motion: reduce)');
 const interval = 7000;
 let current = 0;
 let hovered = false;
-let timer;
+let timer, deadline;
+let remaining = interval;
 
 function show(index) {
   if (index === current) return;
@@ -30,16 +31,30 @@ function show(index) {
   });
 }
 
-function schedule() {
+function pauseTimer() {
+  if (timer === undefined) return;
   clearTimeout(timer);
+  remaining = Math.max(0, deadline - performance.now());
+  timer = undefined;
+}
+function schedule() {
   if (hovered || !intro.hidden || document.hidden || preference.matches ||
-      carousel.querySelector(':focus-visible')) return;
+      carousel.querySelector('.carrusel-enlace:focus-visible')) {
+    pauseTimer();
+    return;
+  }
+  if (timer !== undefined) return;
+  deadline = performance.now() + remaining;
   timer = setTimeout(() => {
+    timer = undefined;
+    remaining = interval;
     show((current + 1) % frames.length);
     schedule();
-  }, interval);
+  }, remaining);
 }
 function navigate(index) {
+  pauseTimer();
+  remaining = interval;
   show((index + frames.length) % frames.length);
   schedule();
 }
@@ -63,10 +78,13 @@ escena.addEventListener('pointerenter', (event) => {
   hovered = true;
   schedule();
 });
-escena.addEventListener('pointerleave', () => {
+const resumePointer = (event) => {
+  if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
   hovered = false;
   schedule();
-});
+};
+escena.addEventListener('pointerleave', resumePointer);
+escena.addEventListener('pointercancel', resumePointer);
 function terminarIntro() {
   if (intro.hidden) return;
   intro.hidden = true;
