@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trabajos de investigación · Protección Vegetal</title>
+  <link rel="stylesheet" href="portal.css">
+  <link rel="stylesheet" href="investigacion.css">
+  <script src="investigacion.js" defer></script>
+</head>
+<body class="pagina-investigacion">
+  <header>
+    <div class="strip"><div class="wrap"><span>Universidad Nacional del Nordeste</span><a href="https://www.agr.unne.edu.ar/">Facultad de Ciencias Agrarias ↗</a></div></div>
+    <div class="mast"><nav class="wrap" aria-label="Navegación principal"><a href="index.html" class="brand"><img class="mark" src="imagenes/proteccion-vegetal.svg#encabezado" width="40" height="40" alt=""><span class="nombre-pv"><span>Protección</span> <span>Vegetal</span></span></a><a href="index.html">← Volver a la portada</a></nav></div>
+  </header>
+  <main class="catalogo">
+  <section class="cabecera-catalogo" aria-labelledby="titulo">
+    <div class="wrap cabecera-contenido">
+      <p>Protección Vegetal · FCA UNNE</p>
+      <h1 id="titulo">Trabajos de investigación</h1>
+    </div>
+  </section>
+  <div class="wrap buscador">
+    <label for="buscar">Buscar en el catálogo</label>
+    <div class="campo-busqueda">
+      <span class="lupa" aria-hidden="true"></span>
+      <input type="search" id="buscar" form="filtros" placeholder="Título, año, cultivo, organismo o principio activo">
+    </div>
+  </div>
+  <div class="wrap catalogo-contenido">
+    <aside class="panel-filtros" aria-labelledby="titulo-filtros">
+      <h2 id="titulo-filtros">Filtros</h2>
+      <form id="filtros">
+        <div class="filtros">
+            <label>Cultivo
+              <select name="cultivo"><option value="">Todos los cultivos</option><option>Algodón</option><option>Arroz</option><option>Maíz</option><option>Mandioca</option><option>Soja</option><option>Trigo</option></select>
+            </label>
+            <label>Agente causal
+              <select name="agente"><option value="">Todos los agentes</option><option>Hongos</option><option>Virus</option><option>Bacterias</option><option>Nematodos</option><option>Oomicetos</option></select>
+            </label>
+            <label>Plaga
+              <select name="plaga"><option value="">Todas las plagas</option><option>Chinches</option><option>Oruga cogollera</option><option>Picudo del algodón</option><option>Pulgones</option><option>Trips</option><option>Ácaros</option></select>
+            </label>
+            <label>Enfermedad
+              <select name="enfermedad"><option value="">Todas las enfermedades</option><option>Enfermedades del maíz</option><option>Manchas foliares</option><option>Podredumbres</option><option>Piriculariosis</option><option>Royas</option></select>
+            </label>
+            <label>Agroquímico o insumo
+              <select name="producto"><option value="">Todos los tipos</option><option>Herbicidas</option><option>Insecticidas</option><option>Fungicidas</option><option>Coadyuvantes</option><option>Bioestimulantes</option><option>Acaricidas</option><option>Fitosanitarios no convencionales</option></select>
+            </label>
+          </div>
+        <button type="reset">Limpiar búsqueda y filtros</button>
+      </form>
+    </aside>
+    <section class="resultados" aria-labelledby="titulo-resultados">
+      <div class="resultados-cabecera">
+        <h2 id="titulo-resultados">Resultados</h2>
+        <p id="cantidad" role="status"></p>
+      </div>
+      <ul id="trabajos"></ul>
+      <noscript>Activá JavaScript para usar los filtros o <a href="https://repositorio.unne.edu.ar/">consultá el repositorio de la UNNE</a>.</noscript>
+    </section>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,82 @@
+@property --lab-recorrido {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --lab-visibilidad {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --lab-giro {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+@property --lab-escala {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+:is(.hero-lab-placa, .lab-entrada-icono) {
+  transform: translateX(calc(var(--lab-recorrido) * var(--lab-tamano, 1))) rotate(var(--lab-giro)) scale(var(--lab-escala));
+}
+
+/* El borde del recorte sigue el borde derecho del icono durante todo el recorrido. */
+:is(.hero-lab-nombre, .lab-entrada-logotipo) {
+  display: block;
+  overflow: hidden;
+  opacity: var(--lab-visibilidad);
+  clip-path: inset(0 0 0 calc(clamp(0px, 92px + var(--lab-recorrido), 92px) * var(--lab-tamano, 1)));
+}
+
+:is(.hero-lab-nombre, .lab-entrada-logotipo) img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes hero-lab-deslizar {
+  0%, 7%, 51%, 100% { --lab-visibilidad: 0; }
+  17%, 46% { --lab-visibilidad: 1; }
+  0%, 56%, 100% { --lab-recorrido: 0px; --lab-giro: 0deg; --lab-escala: 1; }
+  7% { --lab-recorrido: -8px; --lab-giro: 9deg; --lab-escala: 1.08; }
+  17% { --lab-recorrido: -95px; --lab-giro: -7deg; --lab-escala: 1; }
+  22%, 42% { --lab-recorrido: -92px; --lab-giro: 0deg; --lab-escala: 1; }
+  53% { --lab-recorrido: 3px; --lab-giro: 5deg; --lab-escala: 1; }
+}
+
+:is(.hero-lab-placa, .lab-entrada-icono) {
+  box-sizing: border-box;
+  aspect-ratio: 1;
+  border-radius: 25%;
+  background: #14374e;
+}
+
+:is(.hero-lab-placa, .lab-entrada-icono)::before {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  inset: 20% 23% 19% 26%;
+  border: solid white;
+  border-width: 0 0 calc(5.5px * var(--lab-tamano, 1)) calc(5.5px * var(--lab-tamano, 1));
+  border-end-start-radius: calc(7px * var(--lab-tamano, 1));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+ :is(.hero-lab-placa, .lab-entrada-icono)::after {
+   content: ""; position: absolute; top: 0; left: 0; width: 4px; height: 4px;
+   border-radius: 50%; background: white; box-shadow: 0 0 5px 1px #92dcff;
+   offset-path: inset(1px round 8px); opacity: 0; pointer-events: none;
+   animation: hero-lab-orbita 3s .65s ease-in-out infinite;
+ }
+ @keyframes hero-lab-orbita {
+   0% { offset-distance: 0%; opacity: 0; }
+   6%, 46% { opacity: 1; }
+   54%, 100% { offset-distance: 100%; opacity: 0; }
+ }
+}

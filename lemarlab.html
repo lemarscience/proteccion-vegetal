@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>lemarlab</title>
+<link rel="icon" type="image/png" href="imagenes/lemarlab-icono.png">
+<link rel="stylesheet" href="marcas.css">
+<link rel="stylesheet" href="navegacion.css?v=2">
+<link rel="stylesheet" href="pie-institucional.css?v=1">
+<link rel="stylesheet" href="lemarlab.css?v=16">
+<link rel="stylesheet" href="movimiento-lemarlab.css">
+<link rel="stylesheet" href="entrada-lemarlab.css">
+</head>
+<body class="lab lab-desde-proteccion">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <filter id="lemarlab-azul" color-interpolation-filters="sRGB">
+    <feFlood flood-color="#14374e" result="azul"/>
+    <feComposite in="azul" in2="SourceAlpha" operator="in"/>
+  </filter>
+</svg>
+<div class="lab-entrada" aria-hidden="true">
+  <div class="lab-entrada-marca">
+    <span class="lab-entrada-icono" aria-hidden="true"></span>
+    <span class="lab-entrada-logotipo" aria-hidden="true"><img src="imagenes/lemarlab-logotipo.png" alt="" style="filter: url(#lemarlab-azul)"></span>
+  </div>
+</div>
+
+<header class="encabezado-institucional">
+ <h1><img src="imagenes/lemarlab-blanco.png" width="540" height="109" alt="LEMARlab"></h1>
+
+ <nav class="logos-tesis" aria-label="Sitios institucionales">
+  <a href="https://www.unne.edu.ar/" target="_blank" rel="noopener"><img src="imagenes/logo-unne.svg" alt="UNNE"></a>
+  <a href="https://www.agr.unne.edu.ar/" target="_blank" rel="noopener"><img src="imagenes/logo-fca.svg" alt="Facultad de Ciencias Agrarias"></a>
+ </nav>
+</header>
+<div class="lab-view-actions">
+ <a class="lab-home" href="index.html#inicio">← Inicio</a>
+ <button class="lab-fullscreen" data-site-fullscreen type="button" title="Pantalla completa" aria-label="Pantalla completa"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+</div>
+<main class="lab-layout">
+ <section class="lab-card lab-data" aria-labelledby="lab-data">
+  <h2 id="lab-data">Datos e imágenes</h2>
+  <div class="lab-file-group">
+  <label>Tabla CSV o Excel <input id="lab-file" type="file" accept=".csv,.xls,.xlsx,text/csv"></label>
+  <label id="lab-sheet-field" hidden>Hoja de Excel <select id="lab-sheet"></select></label>
+  <label id="lab-format-field">Formato del CSV <select id="lab-format"><option value="comma">Coma · decimal con punto</option><option value="semicolon">Punto y coma · decimal con coma</option></select></label>
+  <div class="lab-buttons"><button id="lab-load" type="button">Cargar tabla</button><button id="lab-example" type="button">Probar con datos de ejemplo</button></div>
+  <p id="lab-data-status">Esperando una tabla. La primera fila debe contener los encabezados.</p>
+  </div>
+  <div class="lab-file-group">
+  <label>Adjuntar imágenes <input id="lab-images" type="file" accept="image/png,image/jpeg,image/webp" multiple></label>
+  <p id="lab-image-status">Adjuntá PNG, JPEG o WebP para previsualizarlos. El análisis guiado trabaja con los datos de la tabla.</p>
+  <details class="lab-help">
+   <summary>Cómo usar las imágenes en R</summary>
+   <p><code>imagenes</code> contiene las rutas de los archivos adjuntos en la sesión. Usá <code>print(imagenes)</code> para consultarlas. Para procesar una imagen con R hace falta un lector del formato.</p>
+   <p>Adjuntá un PNG y probá este ejemplo. El botón prepara el paquete <code>png</code>, lee el primer PNG y lo muestra con gráficos base de R.</p>
+   <pre id="lab-image-code">archivos_png &lt;- grep("\\.png$", imagenes, ignore.case=TRUE, value=TRUE)
+if (!length(archivos_png)) stop("Adjuntá primero una imagen PNG.")
+foto &lt;- png::readPNG(archivos_png[1], native=TRUE)
+alto &lt;- nrow(foto)
+ancho &lt;- ncol(foto)
+par(mar=c(1, 1, 2, 1))
+plot.new()
+plot.window(c(0, ancho), c(0, alto), asp=1)
+rasterImage(foto, 0, 0, ancho, alto)
+title("Imagen adjunta")</pre>
+   <button type="button" id="lab-image-example">Ejecutar ejemplo PNG</button>
+   <p>Para repetir el ejemplo en el editor, copiá el código después de ejecutarlo una vez. Podés seguir previsualizando JPEG y WebP en la galería.</p>
+  </details>
+  <div id="lab-gallery"></div>
+  </div>
+ </section>
+ <section class="lab-card lab-analysis" aria-labelledby="lab-analysis">
+  <h2 id="lab-analysis">Análisis estadístico</h2>
+  <form id="lab-form">
+   <div class="lab-fields">
+    <label>Variable numérica <select id="lab-response" required></select></label>
+    <label>Transformación <select id="lab-transform"><option value="">Escala original</option><option value="sqrt">Raíz de x + 0,5</option><option value="log">Log natural de x + 1</option><option value="asin">Arcoseno de raíz (proporción 0–1)</option><option value="percent">Arcoseno de raíz (porcentaje 0–100)</option></select></label>
+    <label>Tratamiento <select id="lab-treatment" required></select></label>
+    <label>Bloque <select id="lab-block"><option value="">Sin bloque</option></select></label>
+    <label>Separar por <select id="lab-stratum"><option value="">Sin separar</option></select></label>
+    <label>Prueba <select id="lab-method"><option value="anova">ANOVA</option><option value="duncan">ANOVA y Duncan</option><option value="tukey">ANOVA y Tukey</option><option value="lsd">ANOVA y LSD de Fisher</option><option value="kruskal">Kruskal–Wallis</option><option value="factorial">ANOVA factorial A × B</option><option value="split">Parcelas divididas</option><option value="repeated">Medidas repetidas · modelo mixto</option></select></label>
+    <label id="lab-factor-field" hidden><span id="lab-factor-label">Segundo factor (B)</span> <select id="lab-factor"><option value="">Elegí una columna</option></select></label>
+    <label id="lab-plot-id-field" hidden><span id="lab-plot-id-label">Identificador de parcela principal</span> <select id="lab-plot-id"><option value="">Elegí una columna</option></select><small id="lab-unit-help"></small></label>
+    <label>Nivel α <input id="lab-alpha" type="number" value="0.05" min="0.001" max="0.2" step="0.001" required></label>
+   </div>
+   <details class="lab-batch-picker"><summary>Analizar más variables <span id="lab-batch-count"></span></summary><div id="lab-batch" role="group" aria-label="Variables adicionales"></div></details>
+   <p id="lab-assumption-note">El ANOVA incluye automáticamente Shapiro–Wilk sobre los residuos y Levene centrado en la mediana.</p>
+   <details class="lab-help">
+    <summary>Cuándo usar Tukey, Duncan o LSD</summary>
+    <ul>
+     <li><strong>Tukey.</strong> Para comparar todos los pares de medias con control del error familiar bajo los supuestos del modelo.</li>
+     <li><strong>Duncan.</strong> Es más liberal. Al comparar varios tratamientos, aumenta la probabilidad de declarar alguna diferencia por azar. Si lo usás para explorar, indicá qué prueba aplicaste.</li>
+     <li><strong>LSD de Fisher.</strong> Aquí se aplica con protección previa. Solo se ejecuta si el ANOVA del tratamiento es significativo. Con más de tres grupos, esa protección no garantiza el control fuerte del error familiar.</li>
+    </ul>
+   </details>
+   <button type="submit" id="lab-run" disabled>Ejecutar en R</button>
+  </form>
+  <details><summary>Código R</summary>
+   <label>Script de la sesión <textarea id="lab-code" rows="8" spellcheck="false">if (exists("datos")) print(head(datos))
+print(imagenes)</textarea></label>
+   <div class="lab-buttons"><button id="lab-run-code" type="button">Ejecutar código</button><button id="lab-download-code" type="button">Descargar .R para R de escritorio</button></div>
+  </details>
+  <progress id="lab-progress" aria-label="R está trabajando" hidden></progress>
+  <p id="lab-status" role="status">R se inicia al usar el laboratorio por primera vez.</p>
+ </section>
+ <section class="lab-card lab-results" aria-labelledby="lab-results">
+  <div class="lab-result-title"><h2 id="lab-results">Resultados</h2><button id="lab-download" type="button" disabled>Descargar TXT</button></div>
+  <div id="lab-summary"></div>
+  <details id="lab-console" open><summary>Salida de R</summary><pre id="lab-output" tabindex="0">Los resultados aparecen aquí.</pre></details>
+  <section id="lab-graphics" hidden aria-labelledby="lab-graphics-title">
+   <h3 id="lab-graphics-title">Gráficos de R</h3>
+   <div id="lab-plots"></div>
+  </section>
+ </section>
+</main>
+<script src="navegacion.js?v=6"></script>
+<script src="pie-institucional.js?v=2"></script>
+<script src="lemarlab.js?v=11" defer></script>
+</body>
+</html>
+
