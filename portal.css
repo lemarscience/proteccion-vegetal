@@ -359,3 +359,5 @@ button:focus-visible{outline:3px solid #f5c064;outline-offset:-4px}
     to { opacity: 0; visibility: hidden; }
   }
 }
+
+.portada .hero-lab.tagolab-link {display:inline-flex;align-items:center;justify-content:flex-end;gap:.35rem;flex-basis:auto;width:auto;min-height:44px;padding-inline:.3rem;font-weight:700;color:#14374e;white-space:nowrap;animation:none}.portada .tagolab-link img {display:block;object-fit:contain;flex:0 0 36px}.portada .tagolab-link:focus-visible {outline:2px solid currentColor;outline-offset:2px}
