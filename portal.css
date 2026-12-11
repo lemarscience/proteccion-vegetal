@@ -206,14 +206,9 @@ button:focus-visible{outline:3px solid #f5c064;outline-offset:-4px}
 }
 .portada .carrusel-escena .hero { background: transparent; }
 .carrusel-enlace:focus-visible { outline-offset: -4px; }
-.carrusel-enlace:is(:hover, :focus-visible) h2 {
-  text-decoration: underline;
-  text-decoration-thickness: .035em;
-  text-underline-offset: .12em;
-}
+.carrusel-enlace:is(:hover, :focus-visible) h2 { color: #e2efd3; }
 @media (prefers-reduced-motion: no-preference) {
-  .carrusel-enlace h2 { text-decoration-color: transparent; transition: text-decoration-color .2s ease; }
-  .carrusel-enlace:is(:hover, :focus-visible) h2 { text-decoration-color: rgb(255 255 255 / .65); }
+  .carrusel-enlace h2 { transition: color 220ms ease; }
 }
 
 @media (max-width: 650px) {
