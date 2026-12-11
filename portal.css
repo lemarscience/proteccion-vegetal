@@ -12,11 +12,11 @@
 .controls button{font:inherit;background:none;color:inherit;border:0;cursor:pointer}
 .controls .choice{flex:1;text-align:left;font-weight:600;padding:17px 12px;border-bottom:4px solid transparent}
 .controls .choice[aria-pressed=true]{border-color:#c4e381;background:#295344}
-.controls .motion{align-self:center;padding:12px}
+
 button:focus-visible{outline:3px solid #f5c064;outline-offset:-4px}
 .detail{max-width:75ch;padding:35px 0 55px;margin-left:5.5%;font-size:1.1rem;line-height:1.6}
 .detail h2{font-size:1.55rem;letter-spacing:-.035em;text-transform:none}
-@media(max-width:650px){.controls{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}.controls .choice{font-size:.85rem;padding:13px 9px}.controls .motion{grid-column:1/-1;text-align:right;font-size:.8rem;padding:7px 14px}.hero h1,.hero h2{font-size:clamp(2.6rem,10vw,4rem)}}
+@media(max-width:650px){.controls{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}.controls .choice{font-size:.85rem;padding:13px 9px}.hero h1,.hero h2{font-size:clamp(2.6rem,10vw,4rem)}}
 
 /* La portada distribuye el alto visible entre cabecera, carrusel y accesos. */
 .portada {
@@ -140,7 +140,8 @@ button:focus-visible{outline:3px solid #f5c064;outline-offset:-4px}
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   flex: 1;
   background: #18372c;
 }
@@ -165,7 +166,44 @@ button:focus-visible{outline:3px solid #f5c064;outline-offset:-4px}
   background: linear-gradient(90deg, #0a2016e6, #0a2016a6 35%, transparent 72%);
 }
 
-.portada .carrusel-escena .frame { position: relative; z-index: 4; }
+.portada .carrusel-escena .frame {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 4;
+  opacity: 0;
+  pointer-events: none;
+}
+.portada .carrusel-escena .frame-activa {
+  z-index: 5;
+  opacity: 1;
+  pointer-events: auto;
+}
+.portada .carrusel-escena .copy {
+  width: min(1200px, max(68%, calc(100% - 144px)));
+}
+.carrusel-flecha {
+  position: absolute;
+  z-index: 6;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / .32);
+  color: white;
+  background: rgb(10 32 22 / .28);
+  cursor: pointer;
+}
+.carrusel-flecha:is(:hover, :focus-visible) { background: rgb(10 32 22 / .65); }
+.carrusel-anterior { inset-inline-start: clamp(5px, 1.5vw, 24px); }
+.carrusel-anterior svg { transform: scaleX(-1); }
+.carrusel-siguiente { inset-inline-end: clamp(5px, 1.5vw, 24px); }
+@media (max-width: 650px) {
+  .portada .carrusel-escena .copy { width: calc(100% - 116px); }
+}
 .portada .carrusel-escena .hero { background: transparent; }
 
 @media (max-width: 650px) {
@@ -175,11 +213,14 @@ button:focus-visible{outline:3px solid #f5c064;outline-offset:-4px}
 
 @media (prefers-reduced-motion: no-preference) {
   .carrusel-foto.foto-saliente { z-index: 1; opacity: 1; }
-  .carrusel-foto.foto-activa { animation: carrusel-fundido 2200ms ease-in-out both, carrusel-zoom 8s ease-out forwards; }
-  .carrusel-foto.foto-saliente { animation: carrusel-zoom 8s ease-out forwards; }
-
+  .carrusel-foto.foto-activa:not(:first-child),
+  .carrusel-foto.foto-activa.foto-reingresa {
+    animation: carrusel-fundido 1200ms cubic-bezier(.35, 0, .25, 1) both;
+  }
+  .portada .carrusel-escena .frame {
+    transition: opacity 800ms cubic-bezier(.35, 0, .25, 1);
+  }
   @keyframes carrusel-fundido { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes carrusel-zoom { from { transform: scale(1.015); } to { transform: scale(1.085); } }
 }
 
 .carrusel-instrumentos {
@@ -335,12 +376,6 @@ button:focus-visible{outline:3px solid #f5c064;outline-offset:-4px}
 
   .intro-pv .nombre-pv > span { animation: none; }
 
-  /* La primera foto ya está visible detrás del fundido de la intro. */
-  .carrusel-foto.foto-activa.foto-inicial {
-    opacity: 1;
-    animation: carrusel-zoom 8s ease-out both;
-  }
-  .portada:has(.intro-pv:not([hidden])) .foto-inicial { animation-play-state: paused; }
 
   @keyframes pv-entrada-emblema {
     from { opacity: 0; transform: translateY(8px) scale(.84); }
