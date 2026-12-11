@@ -1,0 +1,22 @@
+/* Miniatura de la apertura de TagoLab: conserva la composición de tres capas. */
+.portada .hero-lab.tagolab-link{justify-content:center;flex-shrink:0;overflow:visible}
+.portada .tagolab-mini{display:block;width:clamp(91px,14vw,152px);aspect-ratio:3;position:relative;isolation:isolate}
+.portada .tagolab-mini-visual,.portada .tagolab-mini-motion,.portada .tagolab-mini-glow{position:absolute;display:block;inset:0}
+.portada .tagolab-mini img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.portada .tagolab-mini-motion{visibility:hidden}
+.portada .tagolab-mini-plate,.portada .tagolab-mini-glow{transform-origin:57.44% 51.3%}
+.portada .tagolab-mini-plate{clip-path:inset(0 33.10% 0 47.97%)}
+.portada .tagolab-mini-left{clip-path:inset(0 52.03% 0 0);--avance:8%}
+.portada .tagolab-mini-right{clip-path:inset(0 0 0 66.90%);--avance:-8%}
+.portada .tagolab-mini-track{position:absolute;left:48.08%;top:24.2%;width:18.64%;height:54.1%}
+.portada .tagolab-mini-track::after{content:"";position:absolute;inset:0 auto auto 0;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 3px 1px #ddfaff,0 0 6px 1px #6bc7ff;offset-path:inset(1px round 25%);opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+  .portada .tagolab-mini.is-playing .tagolab-mini-motion{visibility:visible}
+  .portada .tagolab-mini.is-playing .tagolab-mini-rest{visibility:hidden}
+  .portada .tagolab-mini.is-playing :is(.tagolab-mini-plate,.tagolab-mini-glow){animation:pv-mini-placa 5.6s .55s ease-in-out both}
+  .portada .tagolab-mini.is-playing :is(.tagolab-mini-left,.tagolab-mini-right){animation:pv-mini-letras 5.6s .55s ease-in-out both}
+  .portada .tagolab-mini.is-playing .tagolab-mini-track::after{animation:pv-mini-orbita 3s .65s ease-in-out 2 both}
+}
+@keyframes pv-mini-placa{0%,100%{transform:translateX(-7.44%)}12.5%{transform:translateX(-7.9%) rotate(9deg) scale(1.08)}30%{transform:translateX(.4%) rotate(-7deg)}39%,75%{transform:none}95%{transform:translateX(-7.2%) rotate(5deg)}}
+@keyframes pv-mini-letras{0%,12.5%,91%,100%{opacity:0;transform:translateX(var(--avance))}30%,82%{opacity:1;transform:none}}
+@keyframes pv-mini-orbita{0%{offset-distance:0%;opacity:0}6%,46%{opacity:1}54%,100%{offset-distance:100%;opacity:0}}
