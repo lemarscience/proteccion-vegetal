@@ -13,9 +13,9 @@
 @media(prefers-reduced-motion:no-preference){
   .portada .tagolab-mini.is-playing .tagolab-mini-motion{visibility:visible}
   .portada .tagolab-mini.is-playing .tagolab-mini-rest{visibility:hidden}
-  .portada .tagolab-mini.is-playing :is(.tagolab-mini-plate,.tagolab-mini-glow){animation:pv-mini-placa 5.6s .55s ease-in-out both}
-  .portada .tagolab-mini.is-playing :is(.tagolab-mini-left,.tagolab-mini-right){animation:pv-mini-letras 5.6s .55s ease-in-out both}
-  .portada .tagolab-mini.is-playing .tagolab-mini-track::after{animation:pv-mini-orbita 3s .65s ease-in-out 2 both}
+  .portada .tagolab-mini.is-playing :is(.tagolab-mini-plate,.tagolab-mini-glow){animation:pv-mini-placa 3.55s .28s ease-in-out both}
+  .portada .tagolab-mini.is-playing :is(.tagolab-mini-left,.tagolab-mini-right){animation:pv-mini-letras 3.55s .28s ease-in-out both}
+  .portada .tagolab-mini.is-playing .tagolab-mini-track::after{animation:pv-mini-orbita 2.65s .35s ease-in-out 1 both}
 }
 @keyframes pv-mini-placa{0%,100%{transform:translateX(-7.44%)}12.5%{transform:translateX(-7.9%) rotate(9deg) scale(1.08)}30%{transform:translateX(.4%) rotate(-7deg)}39%,75%{transform:none}95%{transform:translateX(-7.2%) rotate(5deg)}}
 @keyframes pv-mini-letras{0%,12.5%,91%,100%{opacity:0;transform:translateX(var(--avance))}30%,82%{opacity:1;transform:none}}

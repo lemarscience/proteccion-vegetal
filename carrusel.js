@@ -24,6 +24,8 @@ function show(index) {
 function schedule() {
   clearInterval(timer);
   motion.textContent = playing ? 'Pausar' : 'Reproducir';
+  motion.setAttribute('aria-label', playing ? 'Pausar animaciones' : 'Reproducir animaciones');
+  motion.dispatchEvent(new CustomEvent('pv-motion-change',{detail:{playing}}));
   if (playing && !document.hidden && intro.hidden) {
     timer = setInterval(() => show((current + 1) % frames.length), 7000);
   }
