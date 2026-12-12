@@ -1,0 +1,15 @@
+
+.dal-team-launch,.dal-team-close{font:inherit;cursor:pointer;min-height:34px;padding:4px 10px;border:1px solid #8db198;background:#f3faf3;color:#244b31;border-radius:9px}
+.dal-team-launch[hidden]{display:none}
+.dal-team-launch:focus-visible,.dal-team-close:focus-visible{outline:2px solid #397748;outline-offset:2px}
+.dal-team{box-sizing:border-box;width:min(440px,calc(100% - 32px));max-height:calc(100dvh - 32px);margin:auto;color:#1b3d2d;background:#fcfffc;border:1px solid #aac7b0;border-radius:18px;padding:17px;box-shadow:0 12px 50px #091d1740}
+.dal-team::backdrop{background:#10271f70}
+.dal-team-head{display:flex;gap:12px;justify-content:space-between;align-items:center}
+.dal-team-head h2{font-size:1.1rem;margin:0}
+.dal-team-status{font-size:.85rem;margin:8px 0;color:#41614f}
+.dal-team-status:empty{display:none}
+.dal-team-list{display:grid;gap:5px;padding:0;margin:12px 0 0;list-style:none}
+.dal-team-person{display:flex;align-items:center;gap:9px;min-height:44px;padding:5px 7px;border-radius:9px;background:#f1f7ef}
+.dal-team-avatar{width:40px;height:40px;display:grid;flex:none;place-items:center;border-radius:50%;object-fit:cover;background:#deebdc;color:#2d5539;font-weight:700}
+.dal-team-name{min-width:0;overflow-wrap:anywhere;font-size:.92rem}
+.dal-team-self{font-size:.72rem;color:#355c3f;margin-left:auto;text-align:right;flex:none}

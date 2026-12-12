@@ -16,7 +16,8 @@
   let demoRows=[],demoPoints=[];
   const notify=(table,rows)=>window.dispatchEvent(new CustomEvent('dalbu:'+table,{detail:rows}));
   function stop(){
-    generation++;active=null;
+    generation++;
+    window.dalbuTeamRoster?.clear();active=null;
     clearTimeout(reloadTimer);
     if(watcher&&db)void db.removeChannel(watcher);
     watcher=null;
@@ -31,6 +32,7 @@
     showPanel(true);
     get('online-scope-label').textContent=preview?'Demo · '+labels[scope]:labels[scope];
     if(preview){notify('monitoreos',demoRows);notify('puntos',demoPoints);return}
+    if(session&&db)window.dalbuTeamRoster?.activate(scope,selected_scope=>db.rpc('dalbu_team_for_scope',{selected_scope}));
     const token=generation;
     const schedule=()=>{
       clearTimeout(reloadTimer);
