@@ -6,52 +6,44 @@
 <link rel="stylesheet" href="portal.css">
 <style>
 body.pv-ensayos{margin:0;background:#eff4ee;color:#183629;min-height:100vh;display:flex;flex-direction:column}
-.pv-ensayos main{flex:1;display:grid;place-items:center;width:100%;padding-block:clamp(13px,4vh,36px)}
-.pv-ensayos .ens-picker{width:min(1120px,calc(100% - 32px));display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);overflow:hidden;border:1px solid #d0dfd1;border-radius:24px;background:white;box-shadow:0 17px 52px #143a2520}
-.pv-ensayos .ens-photo{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;min-height:410px;padding:clamp(24px,4vw,50px);background:#18392e;color:#fff}
+.pv-ensayos main{flex:1;display:grid;place-items:center;width:100%;padding-block:clamp(10px,4vh,36px)}
+.pv-ensayos .ens-picker{width:min(1120px,calc(100% - 32px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden;border:1px solid #d0dfd1;border-radius:24px;background:#fff;box-shadow:0 17px 52px #143a2520}
+.pv-ensayos .ens-photo{position:relative;isolation:isolate;display:grid;align-items:end;min-width:0;min-height:415px;padding:clamp(20px,4vw,52px);background:#18392e;color:#fff}
 .pv-ensayos .ens-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 43%;z-index:-2}
-.pv-ensayos .ens-photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#09251ef2 4%,#102c238c 44%,transparent 82%)}
-.pv-ensayos .ens-kicker{margin:0 0 6px;color:#f5e4a6;font-size:.75rem;font-weight:760;letter-spacing:.1em;text-transform:uppercase}
-.pv-ensayos h1{margin:0;font-size:clamp(2rem,5vw,4rem);line-height:1;letter-spacing:-.045em}
-.pv-ensayos .ens-photo p:last-child{margin:8px 0 0;color:#e1eee5}
-.pv-ensayos .ens-choose{min-width:0;padding:clamp(16px,3.2vw,42px);display:flex;flex-direction:column;justify-content:center;gap:11px}
-.pv-ensayos .ens-choose>h2{margin:0;font-size:clamp(1.35rem,2.8vw,2rem);letter-spacing:-.03em}
-.pv-ensayos .ens-cards{display:grid;grid-template-columns:1fr;gap:9px}
-.pv-ensayos .ens-card{position:relative;min-width:0;margin:0;padding:10px 13px;min-height:75px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px;border:1px solid #d0e0d3;border-radius:13px;background:#f7faf6}
-.pv-ensayos .ens-card.is-link:hover,.pv-ensayos .ens-card.is-link:focus-within{border-color:#85a98b;background:#edf6eb}
-.pv-ensayos .ens-card h3{margin:0;line-height:1.07;font-size:1.13rem;color:#173b2c}
-.pv-ensayos .ens-card p{margin:5px 0 0;color:#466155;font-size:.87rem}
-.pv-ensayos .ens-identity{display:flex;align-items:center;gap:8px;min-width:0}
-.pv-ensayos .ens-wordmark{display:block;width:min(170px,100%);height:37px;object-fit:contain;object-position:left center}
-.pv-ensayos .ens-cotton{width:35px;height:35px;display:block;object-fit:contain;flex:none}
-.pv-ensayos .ens-identity em{color:#427545;font-style:normal}
-.pv-ensayos .ens-status,.pv-ensayos .ens-link{white-space:nowrap;padding:4px 7px;border-radius:7px;font-size:.74rem;font-weight:700;color:#38594b;background:#e6efe5}
-.pv-ensayos .ens-link{background:#245b42;color:#fff;text-decoration:none}
-.pv-ensayos .ens-link::after{content:"";position:absolute;inset:0;border-radius:inherit}
-.pv-ensayos .ens-link:focus-visible{outline:2px solid #183c2b;outline-offset:2px}
-.pv-ensayos .ens-anim{isolation:isolate;position:relative;animation:ens-pop 5s ease-in-out infinite}
-.pv-ensayos .ens-bc{animation-delay:120ms}
-.pv-ensayos .ens-anim::after{content:"";pointer-events:none;position:absolute;top:2px;left:1px;width:31px;height:31px;border-radius:100%;border:1px solid transparent;border-top-color:#c89d3d;opacity:0;animation:ens-orbit 5s ease-out 140ms infinite}
-.pv-ensayos .ens-bc::after{border-top-color:#74a451;animation-delay:260ms}
-@keyframes ens-pop{0%,100%{opacity:1;transform:none}6%{opacity:.72;transform:translateY(2px) scale(.98)}16%,96%{opacity:1;transform:none}}
-@keyframes ens-orbit{0%{opacity:0;transform:rotate(-95deg)}8%,30%{opacity:.85}44%,100%{opacity:0;transform:rotate(265deg)}}
+.pv-ensayos .ens-photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#09251ef0 4%,#102c2357 53%,transparent 86%)}
+.pv-ensayos h1{margin:0;font-size:clamp(2.25rem,5vw,4.25rem);letter-spacing:.035em;line-height:1.02;font-weight:850}
+.pv-ensayos .ens-choose{min-width:0;display:grid;place-items:center;padding:clamp(14px,4vw,52px);background:radial-gradient(ellipse at 100% 0,#f3f8ed,transparent 65%),white}
+.pv-ensayos .ens-cards{display:grid;gap:clamp(10px,2vh,18px);width:100%}
+.pv-ensayos .ens-logo{--icon:clamp(38px,5.1vw,64px);--accent:#c88a2e;--hue:#eeb84955;--lag:0s;position:relative;isolation:isolate;overflow:hidden;min-width:0;min-height:clamp(83px,15dvh,130px);display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.35vw,16px);padding:10px 12px;border-radius:17px;border:1px solid #dce7db;background:#fbfcf9;color:#213c30;text-decoration:none}
+.pv-ensayos .ens-logo:hover,.pv-ensayos .ens-logo:focus-visible{text-decoration:none}
+.pv-ensayos a.ens-logo:hover,.pv-ensayos a.ens-logo:focus-visible{border-color:#8fb18a;background:#f2f8ef;color:#213c30}
+.pv-ensayos .ens-logo:focus-visible{outline:2px solid #24563a;outline-offset:2px}
+.pv-ensayos .ens-bc{--accent:#6a9f49;--hue:#a3d58466;--lag:.22s}
+.pv-ensayos .ens-emblem{width:var(--icon);height:var(--icon);position:relative;flex:none;display:grid;place-items:center;isolation:isolate}
+.pv-ensayos .ens-emblem img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain}
+.pv-ensayos .ens-dalbu-icon{width:100%;height:100%;display:block;overflow:hidden}
+.pv-ensayos .ens-dalbu-icon img{width:calc(var(--icon)*4.5625);height:var(--icon);max-width:none}
+.pv-ensayos .ens-orbit{position:absolute;inset:-4px;border-radius:50%;pointer-events:none;z-index:2;background:conic-gradient(from 0deg,transparent 0deg,transparent 277deg,var(--hue) 322deg,var(--accent) 358deg,transparent 360deg);mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));opacity:0;animation:ens-orbit 5s var(--lag) infinite}
+.pv-ensayos .ens-emblem::before{content:"";position:absolute;inset:-14%;background:radial-gradient(circle,var(--hue),transparent 69%);opacity:0;animation:ens-halo 5s var(--lag) infinite;pointer-events:none}
+.pv-ensayos .ens-word{display:inline-flex;min-width:0;align-items:center;white-space:nowrap;font:800 clamp(1.6rem,3.3vw,3.35rem)/1 Arial,sans-serif;letter-spacing:-.065em;animation:ens-word-settle 5s var(--lag) infinite}
+.pv-ensayos .ens-word span:last-child{color:#396d57}
+.pv-ensayos .ens-bc .ens-word span:last-child{color:#427545}
+@keyframes ens-orbit{0%{opacity:0;transform:rotate(-96deg)}8%{opacity:.92}32%{opacity:.9}47%,100%{opacity:0;transform:rotate(264deg)}}
+@keyframes ens-halo{0%,48%,100%{opacity:0;transform:scale(.88)}16%,28%{opacity:1;transform:scale(1.13)}}
+@keyframes ens-word-settle{0%,42%,100%{transform:translateX(0);opacity:1}9%{transform:translateX(3px);opacity:.76}22%{transform:translateX(0);opacity:1}}
 .pv-ensayos .ens-footer{display:block;background:#dcece1;color:#213f34;padding:9px 0;font-size:.82rem}
 .pv-ensayos .ens-back{font-size:.86rem;white-space:nowrap}
-.ens-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(max-width:670px){.pv-ensayos .ens-picker{grid-template-columns:1fr;border-radius:17px;width:calc(100% - 22px)}.pv-ensayos .ens-photo{min-height:0;height:clamp(85px,19dvh,150px);padding:12px 15px}.pv-ensayos .ens-photo p:last-child{display:none}.pv-ensayos .ens-choose{padding:11px 10px;gap:7px}.pv-ensayos .ens-cards{gap:6px}.pv-ensayos .ens-card{padding:6px 8px;min-height:57px}.pv-ensayos .ens-card p{font-size:.77rem}.pv-ensayos .ens-wordmark{height:29px}.pv-ensayos .ens-cotton{width:27px;height:27px}.pv-ensayos .ens-anim::after{width:24px;height:24px}}
-@media(prefers-reduced-motion:reduce){.pv-ensayos .ens-anim,.pv-ensayos .ens-anim::after{animation:none}}
+@media(max-width:670px){.pv-ensayos .ens-picker{grid-template-columns:1fr;border-radius:17px;width:calc(100% - 22px)}.pv-ensayos .ens-photo{min-height:0;height:clamp(95px,24dvh,183px);padding:12px 15px}.pv-ensayos .ens-choose{padding:12px}.pv-ensayos .ens-logo{min-height:64px}.pv-ensayos .ens-word{font-size:clamp(1.6rem,7vw,2.5rem)}}
+@media(prefers-reduced-motion:reduce){.pv-ensayos .ens-orbit,.pv-ensayos .ens-emblem::before,.pv-ensayos .ens-word{animation:none}}
 </style>
 </head>
 <body class="pv-ensayos">
 <header><div class="mast"><nav class="wrap" aria-label="Navegación principal"><a href="index.html#inicio" class="brand" aria-label="Volver al inicio de Protección Vegetal"><img class="mark" src="imagenes/proteccion-vegetal.svg?v=3#encabezado" width="40" height="40" alt=""><span class="nombre-pv">Protección Vegetal</span></a><a href="index.html#inicio" class="ens-back">← Inicio</a></nav></div></header>
-<main>
-<section class="ens-picker" aria-labelledby="ens-titulo">
-<div class="ens-photo"><img src="imagenes/ensayos-maiz.jpg" alt=""><p class="ens-kicker">Protección Vegetal · FCA UNNE</p><h1 id="ens-titulo">Ensayos</h1><p>Proyectos y cuadernos de campo.</p></div>
-<div class="ens-choose"><h2>Elegí un ensayo</h2>
-<div class="ens-cards">
-<article class="ens-card"><div><h3 class="ens-identity ens-anim"><img class="ens-wordmark" src="imagenes/ensayo-dalbutrack.svg" alt=""><span class="ens-sr">DalbuTrack</span></h3><p>Cuaderno de campo para ensayos de maíz.</p></div><span class="ens-status">Próximamente</span></article>
-<article class="ens-card is-link"><div><h3 class="ens-identity ens-anim ens-bc"><img class="ens-cotton" src="imagenes/ensayo-biocotton.svg" alt=""><span>Bio<em>Cotton</em></span></h3><p>Bioestimulantes en algodón.</p></div><a class="ens-link" href="https://lemarscience.github.io/biocotton/?origen=proteccion-vegetal">Abrir BioCotton <span aria-hidden="true">↗</span></a></article>
-<article class="ens-card"><div><h3>Próximo ensayo</h3><p>Nombre por confirmar.</p></div><span class="ens-status">Pendiente</span></article>
-</div></div></section>
-</main><footer class="ens-footer"><div class="wrap">Protección Vegetal · FCA UNNE · © 2026</div></footer>
+<main><section class="ens-picker" aria-labelledby="ens-titulo">
+<div class="ens-photo"><img src="imagenes/ensayos-maiz.jpg" alt=""><h1 id="ens-titulo">ENSAYOS</h1></div>
+<div class="ens-choose"><div class="ens-cards" aria-label="Ensayos disponibles">
+<div class="ens-logo ens-dalbu" title="DalbuTrack todavía no está publicado"><span class="ens-emblem" aria-hidden="true"><span class="ens-dalbu-icon"><img src="imagenes/ensayo-dalbutrack.svg" alt=""></span><span class="ens-orbit"></span></span><span class="ens-word" aria-label="DalbuTrack"><span>Dalbu</span><span>Track</span></span></div>
+<a class="ens-logo ens-bc" aria-label="Abrir BioCotton" href="https://lemarscience.github.io/biocotton/?origen=proteccion-vegetal"><span class="ens-emblem" aria-hidden="true"><img src="imagenes/ensayo-biocotton.svg" alt=""><span class="ens-orbit"></span></span><span class="ens-word"><span>Bio</span><span>Cotton</span></span></a>
+</div></div>
+</section></main><footer class="ens-footer"><div class="wrap">Protección Vegetal · FCA UNNE · © 2026</div></footer>
 </body></html>
