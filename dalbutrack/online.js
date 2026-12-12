@@ -34,7 +34,19 @@
     showPanel(true);
     get('online-scope-label').textContent=preview?'Demo · '+labels[scope]:labels[scope];
     if(preview){notify('monitoreos',demoRows);notify('puntos',demoPoints);return}
-    if(session&&db)window.dalbuTeamRoster?.activate(scope,selected_scope=>db.rpc('dalbu_team_for_scope',{selected_scope}));
+    if(session&&db)window.dalbuTeamRoster?.activate(scope,async selected_scope=>{
+      const registry=await db.rpc('dalbu_owner_pending_roster');
+      if(!registry.error&&Array.isArray(registry.data)&&registry.data.length&&linked?.name){
+        const rows=registry.data.map(row=>({...row,is_pending:true}));
+        const scoped=await db.rpc('dalbu_team_for_scope',{selected_scope});
+        for(const row of scoped.data||[]){
+          if(!row.is_self&&!String(row.display_name||'').endsWith(' · por activar'))rows.push(row);
+        }
+        rows.push({display_name:linked.name,is_self:true,avatar_data:linked.avatar||null});
+        return {data:rows,allProfiles:true};
+      }
+      return db.rpc('dalbu_team_for_scope',{selected_scope});
+    });
     const token=generation;
     const schedule=()=>{
       clearTimeout(reloadTimer);
@@ -114,7 +126,7 @@
       if(error||!record||typeof record.login_id!=='string'||typeof record.display_name!=='string'){status.textContent='El enlace privado no es válido o venció.';return;}
       const scopes=(record.scopes||[]).filter(hasScope);if(!scopes.length){status.textContent='La cuenta no tiene ensayos asignados.';return;}
       linked={loginId:record.login_id,scopes,name:record.display_name};get('linked-profile-name').textContent=linked.name;
-      const img=get('linked-profile-photo');const photo=record.avatar_data;img.hidden=true;img.removeAttribute('src');
+      const img=get('linked-profile-photo');const photo=record.avatar_data;linked.avatar=photo;img.hidden=true;img.removeAttribute('src');
       if(typeof photo==='string'&&photo.length<=200000&&/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(photo)){img.src=photo;img.hidden=false;}
       demoUnlocked=true;filterChoices();wizard('trials');
     }catch{if(run===entryRun)status.textContent='No se pudo conectar. Volvé a abrir tu enlace.';}
