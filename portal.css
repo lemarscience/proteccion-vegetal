@@ -539,3 +539,21 @@ button:focus-visible{outline:3px solid #f5c064;outline-offset:-4px}
   .portada .pv-accesos-linea { display: flex; gap: 2px 6px; font-size: .76rem; }
   .portada .pv-herramientas { gap: 0 5px; }
 }
+
+.pv-pie-instituciones { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; column-gap:8px; }
+.pv-pie .pv-pie-instituciones a { color:#195344; font-weight:700; }
+.pv-pie-instituciones .pv-pie-punto { flex:none; margin:0; }
+.pv-pie-solo .wrap { display:grid; grid-template-columns:minmax(0,1fr); align-content:center; }
+.pv-pie-solo .pv-pie-creditos { grid-column:1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro-pv-emblema { isolation:isolate; }
+  .intro-pv-emblema svg { position:relative; display:block; width:100%; height:auto; overflow:visible; }
+  .intro-pv-emblema .molecula, .intro-pv-emblema .hoja { transform-box:view-box; transform-origin:32px 32px; }
+  .intro-pv-emblema .molecula { animation:pv-giro-molecula 3.15s cubic-bezier(.2,.7,.25,1) both; }
+  .intro-pv-emblema .hoja { animation:pv-hoja-viva 2.25s .25s ease-in-out both; }
+  .intro-pv-destello { position:absolute; inset:-7%; border-radius:50%; opacity:0; pointer-events:none; background:conic-gradient(transparent 228deg,#dcbd6255 303deg,#94ac69 357deg,transparent 360deg); mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.6px)); animation:pv-luz-orbital 2.75s .28s ease-in-out both; }
+  @keyframes pv-giro-molecula { 0% { transform:rotate(-142deg) scale(.9); } 56% { transform:rotate(-12deg) scale(1.04); } 83% { transform:rotate(5deg) scale(1); } 100% { transform:rotate(0) scale(1); } }
+  @keyframes pv-hoja-viva { 0% { opacity:.5; transform:scale(.74); } 42% { opacity:1; transform:scale(1.15); } 68%,100% { opacity:1; transform:scale(1); } }
+  @keyframes pv-luz-orbital { 0% { opacity:0; transform:rotate(-45deg); } 22%,58% { opacity:.92; } 100% { opacity:0; transform:rotate(345deg); } }
+}
