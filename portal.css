@@ -557,3 +557,12 @@ button:focus-visible{outline:3px solid #f5c064;outline-offset:-4px}
   @keyframes pv-hoja-viva { 0% { opacity:.5; transform:scale(.74); } 42% { opacity:1; transform:scale(1.15); } 68%,100% { opacity:1; transform:scale(1); } }
   @keyframes pv-luz-orbital { 0% { opacity:0; transform:rotate(-45deg); } 22%,58% { opacity:.92; } 100% { opacity:0; transform:rotate(345deg); } }
 }
+
+.portada .mast nav{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center}
+.portada .mast nav>.brand{grid-column:1;grid-row:1;min-width:0}
+.portada .mast nav>.hero-lab{grid-column:2;grid-row:1;justify-self:end}
+.portada .mast nav>.pv-ingresar{grid-column:3;grid-row:1;justify-self:end}
+.pv-redes{display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:6px;grid-column:1/-1;grid-row:2;margin:0;padding:0 0 3px;list-style:none;color:#245d4c}
+.pv-redes li{--red-fondo:#f4faf7;width:25px;height:22px;display:grid;place-items:center;border-radius:6px;background:var(--red-fondo);border:1px solid #d0e4da}
+.pv-redes svg{display:block;width:14px;height:14px}
+@media(max-width:440px){.portada .mast nav{gap:5px;padding-block:5px;width:96%}.portada .mast .brand{gap:5px;font-size:clamp(.82rem,3.45vw,1.15rem)}.portada .mast .brand .mark{width:28px;height:28px}.portada .mast .brand .nombre-pv{white-space:normal;line-height:1.04}.portada .mast .pv-ingresar{padding-inline:7px;font-size:.77rem}.pv-redes li{width:23px;height:20px}}
