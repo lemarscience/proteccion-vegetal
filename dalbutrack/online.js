@@ -19,7 +19,7 @@
   const notify=(table,rows)=>window.dispatchEvent(new CustomEvent('dalbu:'+table,{detail:rows}));
   function stop(){
     generation++;
-    window.dalbuTeamRoster?.clear();active=null;
+    window.dalbuTeamRoster?.clear();window.dalbuAdmin?.clear();active=null;
     clearTimeout(reloadTimer);
     if(watcher&&db)void db.removeChannel(watcher);
     watcher=null;
@@ -34,6 +34,7 @@
     showPanel(true);
     get('online-scope-label').textContent=preview?'Demo · '+labels[scope]:labels[scope];
     if(preview){notify('monitoreos',demoRows);notify('puntos',demoPoints);return}
+    if(session&&db)void window.dalbuAdmin?.activate(db,labels).catch(()=>{});
     if(session&&db)window.dalbuTeamRoster?.activate(scope,async selected_scope=>{
       const registry=await db.rpc('dalbu_owner_pending_roster');
       if(!registry.error&&Array.isArray(registry.data)&&registry.data.length&&linked?.name){
