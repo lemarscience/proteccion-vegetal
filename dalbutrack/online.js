@@ -11,7 +11,9 @@
   const enabled=/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(config.url||'')&&(/^sb_publishable_/.test(config.publishableKey||''));
   let db=null, dbLoad=null;
   const hasScope=scope=>Object.prototype.hasOwnProperty.call(labels,scope);
-  let step='pin', demoUnlocked=false;
+  let step='pin', demoUnlocked=false, linked=null, pendingScope=null;
+  const entryKey = new URLSearchParams(window.location.hash.slice(1)).get('equipo');
+  if(entryKey)window.history.replaceState(null,'',window.location.pathname+window.location.search);
   let session=null, active=null, watcher=null, preview=false, generation=0, reloadTimer=0;
   let demoRows=[],demoPoints=[];
   const notify=(table,rows)=>window.dispatchEvent(new CustomEvent('dalbu:'+table,{detail:rows}));
@@ -84,37 +86,57 @@
     get('online-open').disabled=!!error||!items.length;
     status.textContent=error?'No se pudieron verificar las asignaciones.':items.length?'Elegí el ensayo que querés abrir.':'Esta cuenta todavía no tiene ensayos asignados.';
   }
-  const demoViews={pin:'demo-pin-form',trials:'demo-trials',treatment:'demo-treatment'};
+  const demoViews={pin:'demo-pin-form',trials:'demo-trials',treatment:'demo-treatment',profile:'linked-profile'};
   function wizard(next){
     step=next;get('demo-wizard').hidden=false;liveForm.hidden=true;scopeForm.hidden=true;
     Object.entries(demoViews).forEach(([key,id])=>get(id).hidden=next!==key);
-    get('demo-back').hidden=next==='pin';get('demo-real').hidden=next!=='pin'||!enabled;get('demo-keys').hidden=next==='pin';
-    get('sign-heading').textContent={trials:'Elegí un ensayo',treatment:'Elegí un tratamiento',pin:'Entrá a DalbuTrack'}[next];
-    status.textContent=next==='treatment'?'Curasemillas · demostración sin datos reales.':'Demostración sin datos reales.';
+    get('demo-back').hidden=next==='pin';get('demo-keys').hidden=next==='pin'||next==='profile';
+    get('sign-heading').textContent={trials:'Elegí un ensayo',treatment:'Elegí un tratamiento',pin:'Entrá a DalbuTrack',profile:'Elegí tu perfil'}[next];
+    status.textContent=linked?(next==='profile'?labels[pendingScope]:'Acceso privado del equipo.'):entryKey?'Enlace privado del equipo.':next==='treatment'?'Curasemillas · demostración sin datos reales.':'Demostración sin datos reales.';
     if(next==='pin'){get('demo-pin').value='';get('demo-pin').focus();}
-    else get(demoViews[next]).querySelector('button').focus();
+    else get(demoViews[next]).querySelector('button:not([hidden])')?.focus();
   }
-  function demoOpen(scope){if(!demoUnlocked||!hasScope(scope))return;preview=true;demoRows=[];demoPoints=[];open(scope);}
+  function demoOpen(scope){if(!demoUnlocked||!hasScope(scope))return;if(linked){if(!linked.scopes.includes(scope))return;pendingScope=scope;wizard('profile');return;}preview=true;demoRows=[];demoPoints=[];open(scope);}
   get('demo-trials').querySelectorAll('[data-trial]').forEach(b=>b.onclick=()=>{if(!demoUnlocked)return;const trial=b.dataset.trial;if(trial==='curasemillas')wizard('treatment');else demoOpen(trial);});
   get('demo-treatment').querySelectorAll('[data-treatment]').forEach(b=>b.onclick=()=>demoOpen('curasemillas/'+b.dataset.treatment));
-  get('demo-pin-form').onsubmit=e=>{e.preventDefault();const pin=get('demo-pin');const ok=pin.value.trim()==='1212';pin.value='';if(!ok){status.textContent='Código incorrecto. Para la demo usá 1212.';pin.focus();return;}demoUnlocked=true;wizard('trials');};
-  get('demo-back').onclick=()=>{if(step==='treatment'){wizard('trials');return;}demoUnlocked=false;wizard('pin');};
-  get('demo-real').onclick=()=>{if(!enabled)return;get('demo-wizard').hidden=true;liveForm.hidden=false;get('sign-heading').textContent='Ingresá con tu cuenta';status.textContent='Solo para cuentas habilitadas en DalbuTrack.';get('online-email').focus();};
-  get('online-back').onclick=()=>{get('online-password').value='';wizard('pin');};
+  function filterChoices(){
+    for(const b of get('demo-trials').querySelectorAll('[data-trial]')) b.hidden=!!linked&&!linked.scopes.some(s=>s===b.dataset.trial||s.startsWith(b.dataset.trial+'/'));
+    for(const b of get('demo-treatment').querySelectorAll('[data-treatment]'))b.hidden=!!linked&&!linked.scopes.includes('curasemillas/'+b.dataset.treatment);
+  }
+  get('demo-pin-form').onsubmit=async e=>{
+    e.preventDefault();const pin=get('demo-pin'),button=get('demo-pin-form').querySelector('button');if(button.disabled)return;
+    const ok=pin.value.trim()==='1212';pin.value='';if(!ok){status.textContent='Código incorrecto.';pin.focus();return;}
+    if(entryKey){
+      if(!enabled||!(/^[a-f0-9]{64}$/).test(entryKey)){status.textContent='El enlace privado no es válido.';return;}
+      button.disabled=true;status.textContent='Verificando el acceso privado...';
+      try{
+        await getDb();const {data,error}=await db.rpc('dalbu_device_profile',{entry_key:entryKey});const record=Array.isArray(data)?data[0]:null;
+        if(error||!record||typeof record.login_id!=='string'||typeof record.display_name!=='string'){status.textContent='El enlace privado no es válido o venció. Pedí uno nuevo.';return;}
+        const scopes=(record.scopes||[]).filter(hasScope);if(!scopes.length){status.textContent='La cuenta no tiene ensayos asignados.';return;}
+        linked={loginId:record.login_id,scopes,name:record.display_name};get('linked-profile-name').textContent=linked.name;
+        const img=get('linked-profile-photo');const photo=record.avatar_data;img.hidden=true;img.removeAttribute('src');
+        if(typeof photo==='string'&&photo.length<=200000&&/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(photo)){img.src=photo;img.hidden=false;}
+      }catch{status.textContent='No se pudo conectar. Probá otra vez.';return;}finally{button.disabled=false;}
+    }
+    demoUnlocked=true;filterChoices();wizard('trials');
+  };
+  get('demo-back').onclick=()=>{if(step==='profile'){wizard(pendingScope?.startsWith('curasemillas/')?'treatment':'trials');return;}if(step==='treatment'){wizard('trials');return;}demoUnlocked=false;wizard('pin');};
+  get('linked-profile-button').onclick=()=>{if(!linked||!pendingScope)return;get('demo-wizard').hidden=true;liveForm.hidden=false;get('sign-heading').textContent='Ingresá tu contraseña';get('online-person-name').textContent=linked.name;status.textContent='Ensayo: '+labels[pendingScope];get('online-password').focus();};
+  get('online-back').onclick=()=>{get('online-password').value='';wizard('profile');};
   window.addEventListener('keydown',e=>{
     if(!demoUnlocked||get('demo-wizard').hidden||login.hidden|| (step!=='trials'&&step!=='treatment') || e.ctrlKey||e.altKey||e.metaKey||e.repeat||!/^([1-4])$/.test(e.key))return;
-    const choice=get(demoViews[step]).querySelectorAll('button')[Number(e.key)-1];if(choice){e.preventDefault();choice.click();}
+    const choice=get(demoViews[step]).querySelectorAll('button:not([hidden])')[Number(e.key)-1];if(choice){e.preventDefault();choice.click();}
   });
-  get('online-signin').disabled=!enabled;get('demo-real').hidden=!enabled;
+  get('online-signin').disabled=!enabled;if(entryKey){status.textContent='Enlace privado del equipo.';}
   liveForm.onsubmit=async e=>{
-    e.preventDefault();if(!enabled)return;
+    e.preventDefault();if(!enabled||!linked||!pendingScope)return;
     const button=get('online-signin');button.disabled=true;
     try{
       await getDb();
-      const {data,error}=await db.auth.signInWithPassword({email:get('online-email').value.trim(),password:get('online-password').value});
+      const {data,error}=await db.auth.signInWithPassword({email:linked.loginId,password:get('online-password').value});
       get('online-password').value='';
       if(error){status.textContent='No se pudo iniciar sesión. Revisá tu cuenta y contraseña.';return}
-      session=data.session;await showScopes();
+      session=data.session;const verify=await db.from('trial_access').select('scope').eq('scope',pendingScope).maybeSingle();if(session&&!verify.error&&verify.data?.scope===pendingScope){preview=false;open(pendingScope);}else if(session)await showScopes();
     }catch{status.textContent='No se pudo conectar.'}
     finally{button.disabled=false}
   };
@@ -122,7 +144,7 @@
   const back=async()=>{
     preview=false;stop();showPanel(false);liveForm.hidden=false;scopeForm.hidden=true;
     if(db&&session)await db.auth.signOut({scope:'local'});
-    session=null;demoUnlocked=false;wizard('pin');
+    session=null;linked=null;pendingScope=null;demoUnlocked=false;filterChoices();wizard('pin');
   };
   out.onclick=back;get('online-logout').onclick=back;
   get('online-switch').onclick=()=>{if(preview){preview=false;stop();showPanel(false);wizard('trials');}else if(session)void showScopes();};
@@ -137,7 +159,7 @@
       script.onload=()=>{clearTimeout(timer);try{
         db=window.supabase.createClient(config.url,config.publishableKey,{auth:{persistSession:false,detectSessionInUrl:false}});
         db.auth.onAuthStateChange((event,newSession)=>{
-          if(event==='SIGNED_OUT'){session=null;stop();showPanel(false);demoUnlocked=false;wizard('pin');}
+          if(event==='SIGNED_OUT'){session=null;linked=null;pendingScope=null;stop();showPanel(false);demoUnlocked=false;filterChoices();wizard('pin');}
           if(event==='TOKEN_REFRESHED')session=newSession;
         });
         resolve(db);
