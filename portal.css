@@ -570,13 +570,15 @@ button:focus-visible{outline:3px solid #f5c064;outline-offset:-4px}
 .portada .pv-pie .wrap{row-gap:0;align-items:center}
 .portada .pv-pie .pv-pie-creditos{grid-row:1}
 .portada .pv-pie .pv-pie-instituciones a{min-height:0}
-.portada .pv-pie-acciones{display:grid;grid-column:3;grid-row:1;justify-items:end;justify-self:end;align-content:center;gap:2px}
+.portada .pv-pie-acciones{display:flex;grid-column:3;grid-row:1;justify-self:end;align-items:center;gap:7px}
+.portada .pv-pie-acciones .pv-contacto-abrir{order:2}
+.portada .pv-pie-acciones .pv-redes{order:1}
 .portada .pv-pie-acciones .pv-contacto-abrir{grid-column:auto;min-height:21px;padding:1px 6px}
 .portada .pv-pie-acciones .pv-contacto-abrir svg{width:12px;height:12px}
 .portada .pv-pie-acciones .pv-redes{grid-area:auto;gap:3px;padding:0}
 .portada .pv-pie-acciones .pv-redes li{width:19px;height:16px;border-radius:4px}
 .portada .pv-pie-acciones .pv-redes svg{width:12px;height:12px}
- @media(max-width:640px){.portada .pv-pie-acciones{grid-column:2}.portada .pv-pie-acciones .pv-redes{gap:2px}.portada .pv-pie-acciones .pv-redes li{width:15px;height:15px}.portada .pv-pie-acciones .pv-redes svg{width:10px;height:10px}}
+ @media(max-width:640px){.portada .pv-pie-acciones{grid-column:2;gap:5px}.portada .pv-pie-acciones .pv-redes{gap:1px}.portada .pv-pie-acciones .pv-redes li{width:14px;height:14px}.portada .pv-pie-acciones .pv-redes svg{width:10px;height:10px}}
 
 .portada .pv-pie .pv-pie-creditos{align-content:center;gap:1px}
 .portada .pv-pie .pv-pie-creditos p{min-height:0;font-size:inherit;line-height:1.18}
