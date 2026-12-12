@@ -88,19 +88,19 @@
     const views={trials:'demo-trials',treatment:'demo-treatment',profiles:'demo-profiles',pin:'demo-pin-form'};
     Object.entries(views).forEach(([key,id])=>get(id).hidden=next!==key);
     get('demo-back').hidden=next==='trials';get('demo-real').hidden=next!=='pin'||!enabled;
-    get('sign-heading').textContent={trials:'Elegí un ensayo',treatment:'Elegí un tratamiento',profiles:'Elegí un perfil',pin:'Ingresá la contraseña'}[next];
+    get('sign-heading').textContent={trials:'Elegí un ensayo',treatment:'Elegí un tratamiento',profiles:'Elegí un perfil',pin:'Ingresá el código'}[next];
     status.textContent=next==='pin'?(labels[requestedScope]+' · '+demoProfile+' · Sin datos reales'):next==='profiles'?labels[requestedScope]+' · Perfiles de demostración.':'Demostración sin datos reales.';
     if(next==='pin'){get('demo-pin').value='';get('demo-pin').focus();}
-    else if(next==='treatment'){get('demo-treatment-select').focus();}
+    else if(next==='treatment'){get('demo-treatment').querySelector('button').focus();}
     else if(next==='profiles'){get('demo-profiles').querySelector('button').focus();}
   }
   get('demo-trials').querySelectorAll('[data-trial]').forEach(b=>b.onclick=()=>{
     requestedScope=b.dataset.trial;demoProfile=null;
-    if(requestedScope==='curasemillas'){get('demo-treatment-select').value='';wizard('treatment');}else wizard('profiles');
+    if(requestedScope==='curasemillas')wizard('treatment');else wizard('profiles');
   });
-  get('demo-treatment').onsubmit=e=>{e.preventDefault();const scope='curasemillas/'+get('demo-treatment-select').value;if(hasScope(scope)){requestedScope=scope;wizard('profiles');}};
+  get('demo-treatment').querySelectorAll('[data-treatment]').forEach(button=>button.onclick=()=>{const scope='curasemillas/'+button.dataset.treatment;if(hasScope(scope)){requestedScope=scope;wizard('profiles');}});
   get('demo-profiles').querySelectorAll('[data-profile]').forEach(b=>b.onclick=()=>{demoProfile=b.dataset.profile;wizard('pin');});
-  get('demo-pin-form').onsubmit=e=>{e.preventDefault();const pin=get('demo-pin');const ok=pin.value.trim()==='1212';pin.value='';if(!ok){status.textContent='Contraseña de demostración incorrecta.';pin.focus();return;}if(!hasScope(requestedScope)||!demoProfile)return;preview=true;demoRows=[];demoPoints=[];open(requestedScope);};
+  get('demo-pin-form').onsubmit=e=>{e.preventDefault();const pin=get('demo-pin');const ok=pin.value.trim()==='1212';pin.value='';if(!ok){status.textContent='Código incorrecto. Para la demo usá 1212.';pin.focus();return;}if(!hasScope(requestedScope)||!demoProfile)return;preview=true;demoRows=[];demoPoints=[];open(requestedScope);};
   get('demo-back').onclick=()=>{if(step==='pin'){wizard('profiles');return;}if(step==='profiles'&&requestedScope?.startsWith('curasemillas/')){wizard('treatment');return;}requestedScope=null;wizard('trials');};
   get('demo-real').onclick=()=>{if(!enabled)return;get('demo-wizard').hidden=true;liveForm.hidden=false;get('sign-heading').textContent='Ingresá con tu cuenta';status.textContent='Solo para cuentas habilitadas en DalbuTrack.';get('online-email').focus();};
   get('online-back').onclick=()=>{get('online-password').value='';wizard('pin');};
