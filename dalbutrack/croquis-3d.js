@@ -38,6 +38,13 @@ const STAGE_MODELS=Object.freeze({
  V12:Object.freeze({leaves:12,height:1.35,reach:.52,fill:'#2a673f',stem:'#224f32'})
 });
 const UNRECORDED_MAIZE=Object.freeze({leaves:4,height:.49,reach:.26,fill:'#659456',stem:'#41694b'});
+const compactModels=new Map();
+function displayModel(stage,compact){
+ const base=stageModel(stage)||UNRECORDED_MAIZE;
+ if(!compact)return base;
+ if(!compactModels.has(base))compactModels.set(base,Object.freeze({...base,height:base.height*.63,reach:base.reach*.55}));
+ return compactModels.get(base);
+}
 const validPosition=(b,r,n)=>Number.isInteger(b)&&b>=1&&b<=BLOCKS&&Number.isInteger(r)&&r>=1&&r<=ROWS&&Number.isInteger(n)&&n>=1&&n<=PLANTS;
 const plantNumber=(b,r,n)=>(b-1)*ROWS*PLANTS+(r-1)*PLANTS+n;
 const stageModel=stage=>Object.prototype.hasOwnProperty.call(STAGE_MODELS,stage)?STAGE_MODELS[stage]:null;
@@ -50,7 +57,7 @@ const parseStageRows=rows=>{
  }
  return map;
 };
-const geometry={WIDTH,LENGTH,ROWS,PLANTS,PER_GROUP,GROUPS,BLOCKS,ROW_GAP,POSITION_GAP,ROW_MARGIN,PLANT_MARGIN,groupOf,rowX,plantZ,tag,worldRows,sceneBlocks,rawProject,pointInPolygon,STAGE_MODELS,validPosition,plantNumber,stageModel,parseStageRows};
+const geometry={WIDTH,LENGTH,ROWS,PLANTS,PER_GROUP,GROUPS,BLOCKS,ROW_GAP,POSITION_GAP,ROW_MARGIN,PLANT_MARGIN,groupOf,rowX,plantZ,tag,worldRows,sceneBlocks,rawProject,pointInPolygon,STAGE_MODELS,displayModel,validPosition,plantNumber,stageModel,parseStageRows};
 if(typeof module!=='undefined'&&module.exports)module.exports=geometry;
 if(typeof document==='undefined')return;
 if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('croquis-embedded');
@@ -87,6 +94,33 @@ const tooltip=document.createElement('div');tooltip.id='croquis-plant-tip';toolt
 const tooltipName=document.createElement('strong'),tooltipStage=document.createElement('span');tooltip.append(tooltipName,tooltipStage);canvas.parentElement.append(tooltip);
 const observedStage=(b,r,n)=>recordedStages.get(plantNumber(b,r,n))||null;
 const stageLabel=(b,r,n)=>observedStage(b,r,n)||'Sin registro';
+const coarsePointer=window.matchMedia('(pointer: coarse)');
+const touchCard=document.createElement('aside');touchCard.id='plant-touch-info';touchCard.hidden=true;touchCard.setAttribute('aria-label','Información de la planta seleccionada');
+const touchText=document.createElement('div');touchText.className='plant-touch-copy';touchText.setAttribute('aria-live','polite');
+const touchTitle=document.createElement('strong'), touchStage=document.createElement('span');touchText.append(touchTitle,touchStage);
+const touchOpen=document.createElement('button');touchOpen.textContent='Abrir ficha';touchOpen.type='button';
+const touchDismiss=document.createElement('button');touchDismiss.type='button';touchDismiss.className='plant-touch-dismiss';touchDismiss.textContent='×';touchDismiss.setAttribute('aria-label','Ocultar información');
+touchCard.append(touchText,touchOpen,touchDismiss);document.body.append(touchCard);
+let pickedTouch=null;
+function hideTouch(){pickedTouch=null;touchCard.hidden=true;}
+function updateTouch(){
+ if(!pickedTouch)return;
+ const {b,r,n}=pickedTouch;
+ if(b!==state.block||r!==state.row||n!==state.plant){hideTouch();return;}
+ touchTitle.textContent='Planta '+plantNumber(b,r,n)+' · B'+b+' · '+tag('H',r)+' · '+tag('P',n);
+ touchStage.textContent=stageLabel(b,r,n);
+}
+function previewPlant(b,r,n){
+ if(!validPosition(b,r,n))return;
+ pickedTouch={b,r,n};hoverPoint=null;tooltipSelection=false;hideTooltip();
+ updateTouch();touchCard.hidden=false;requestDraw();
+}
+function choosePlant(b,r,n,touching){
+ if(touching){previewPlant(b,r,n);return;}
+ hideTouch();confirmPlant(b,r,n);
+}
+touchOpen.addEventListener('click',()=>{if(!pickedTouch)return;const {b,r,n}=pickedTouch;confirmPlant(b,r,n);tooltipSelection=false;requestDraw();});
+touchDismiss.addEventListener('click',hideTouch);
 function hideTooltip(){tooltip.hidden=true;canvas.classList.remove('plant-pointer');}
 function showTooltip(p,anchor){
   tooltipName.textContent='Planta '+plantNumber(p.block,p.row,p.plant)+' · B'+p.block+' · '+tag('H',p.row)+' · '+tag('P',p.plant);
@@ -120,6 +154,7 @@ function updatePlants(){
   plant.value=current>=first&&current<=last?String(current):'0';
 }
 function sync(){
+  updateTouch();
   block.value=String(state.block);row.value=String(state.row);group.value=String(state.group);
   updatePlants();plant.value=String(state.plant);
   row.disabled=!state.block;group.disabled=!state.row;plant.disabled=!state.row;
@@ -145,7 +180,7 @@ function select(b,r=0,g=0,p=0){
 }
 block.addEventListener('change',()=>select(+block.value));row.addEventListener('change',()=>select(state.block,+row.value));
 group.addEventListener('change',()=>select(state.block,state.row,+group.value));
-plant.addEventListener('change',()=>{const p=+plant.value;select(state.block,state.row,p?groupOf(p):state.group,p);if(p)confirmPlant(state.block,state.row,p);});
+plant.addEventListener('change',()=>{const p=+plant.value;select(state.block,state.row,p?groupOf(p):state.group,p);if(p)choosePlant(state.block,state.row,p,coarsePointer.matches);});
 const minZoom=.70,maxZoom=3.2;
 function zoom(f){state.zoom=clamp(state.zoom*f,minZoom,maxZoom);$('zoom-level').textContent=Math.round(state.zoom*100)+' %';requestDraw();}
 function refreshCamera(){
@@ -208,6 +243,7 @@ function draw(){
   state.frame=0;
   const w=canvas.clientWidth,h=canvas.clientHeight;
   if(w<10||h<10)return;
+  const compact=w<=510||(coarsePointer.matches&&w<=720);
   const dpr=Math.min(window.devicePixelRatio||1,2);
   const pw=Math.round(w*dpr),ph=Math.round(h*dpr);
   if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph;}
@@ -259,7 +295,7 @@ function draw(){
     }
   }
   for(const b of bs)for(const p of worldRows){
-    const wx=p.x+b.x,wz=p.z+b.z,stage=observedStage(b.block,p.row,p.plant),model=stageModel(stage)||UNRECORDED_MAIZE;
+    const wx=p.x+b.x,wz=p.z+b.z,stage=observedStage(b.block,p.row,p.plant),model=displayModel(stage,compact);
     const ground=project(wx,0,wz),tip=project(wx,model.height,wz);
     spots.push({...p,wx,wz,model,screen:tip,ground,block:b.block,hit:Math.max(5,Math.min(12,scale*.12+2))});
   }
@@ -304,10 +340,10 @@ function spotAt(point){
   }
   return found;
 }
-function pick(point){
+function pick(point,touching=false){
   if(state.frame){cancelAnimationFrame(state.frame);draw();}
   const found=spotAt(point);
-  if(found){select(found.block,found.row,found.group,found.plant);confirmPlant(found.block,found.row,found.plant);return;}
+  if(found){select(found.block,found.row,found.group,found.plant);choosePlant(found.block,found.row,found.plant,touching);return;}
   const floor=[...floors].reverse().find(x=>pointInPolygon(point.x,point.y,x.poly));
   if(floor)select(floor.block);
 }
@@ -343,7 +379,7 @@ function release(e,cancelled=false){
   state.pointers.delete(e.pointerId);
   if(!state.pointers.size){
     canvas.classList.remove('dragging');
-    if(!cancelled&&!state.moved&&!state.paused)pick(point);
+    if(!cancelled&&!state.moved&&!state.paused)pick(point,e.pointerType==='touch');
   }
 }
 canvas.addEventListener('pointerup',e=>release(e));
