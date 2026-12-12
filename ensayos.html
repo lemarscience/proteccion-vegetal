@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ensayos · Protección Vegetal</title>
+<link rel="stylesheet" href="portal.css">
+<style>
+body.pv-ensayos{margin:0;background:#eff4ee;color:#183629;min-height:100vh;display:flex;flex-direction:column}
+.pv-ensayos main{flex:1;display:block;width:100%}
+.pv-ensayos .ens-hero{background:#153a2d;color:#fff;padding:clamp(24px,5vw,54px) 0}
+.pv-ensayos .ens-kicker{margin:0 0 4px;color:#d4e8c7;font-size:.78rem;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
+.pv-ensayos h1{margin:0;font-size:clamp(2rem,6vw,4rem);letter-spacing:-.04em;line-height:1.04}
+.pv-ensayos .ens-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-top:24px;padding-bottom:26px}
+.pv-ensayos .ens-card{margin:0;min-width:0;padding:20px;border:1px solid #caddce;border-radius:16px;background:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.pv-ensayos .ens-card h2{margin:0;font-size:1.3rem;color:#163a2c}
+.pv-ensayos .ens-card p{margin:0;color:#425b4e;font-size:.95rem}
+.pv-ensayos .ens-status,.pv-ensayos .ens-link{margin-top:auto;padding:5px 9px;border-radius:8px;font-size:.83rem;font-weight:700}
+.pv-ensayos .ens-status{background:#edf2ed;color:#465d51}
+.pv-ensayos .ens-link{background:#245b42;color:#fff;text-decoration:none}
+.pv-ensayos .ens-link:hover,.pv-ensayos .ens-link:focus-visible{background:#163b2b}
+.pv-ensayos .ens-footer{display:block;background:#dcece1;color:#213f34;padding:10px 0;font-size:.82rem}
+.pv-ensayos .ens-back{font-size:.86rem;white-space:nowrap}
+@media(max-width:680px){.pv-ensayos .ens-cards{grid-template-columns:1fr;gap:8px;padding-top:12px;padding-bottom:12px}.pv-ensayos .ens-card{padding:12px 14px}.pv-ensayos .ens-hero{padding:20px 0}}
+</style>
+</head>
+<body class="pv-ensayos">
+<header><div class="mast"><nav class="wrap" aria-label="Navegación principal"><a href="index.html#inicio" class="brand" aria-label="Volver al inicio de Protección Vegetal"><img class="mark" src="imagenes/proteccion-vegetal.svg?v=3#encabezado" width="40" height="40" alt=""><span class="nombre-pv">Protección Vegetal</span></a><a href="index.html#inicio" class="ens-back">← Inicio</a></nav></div></header>
+<main>
+<section class="ens-hero" aria-labelledby="ens-titulo"><div class="wrap"><p class="ens-kicker">Protección Vegetal · FCA UNNE</p><h1 id="ens-titulo">Ensayos</h1></div></section>
+<div class="wrap ens-cards">
+<article class="ens-card"><h2>DalbuTrack</h2><p>Cuaderno de campo para ensayos de maíz.</p><span class="ens-status">Próximamente</span></article>
+<article class="ens-card"><h2>BioCotton</h2><p>Ensayo de bioestimulantes en algodón.</p><a class="ens-link" href="https://lemarscience.github.io/biocotton/?origen=proteccion-vegetal">Abrir BioCotton <span aria-hidden="true">↗</span></a></article>
+<article class="ens-card"><h2>Próximo ensayo</h2><p>Nombre por confirmar.</p><span class="ens-status">Pendiente</span></article>
+</div>
+</main>
+<footer class="ens-footer"><div class="wrap">Protección Vegetal · FCA UNNE · © 2026</div></footer>
+</body>
+</html>
