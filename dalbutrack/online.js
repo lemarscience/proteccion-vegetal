@@ -19,6 +19,7 @@
   const notify=(table,rows)=>window.dispatchEvent(new CustomEvent('dalbu:'+table,{detail:rows}));
   function stop(){
     generation++;
+    get('infectivas-croquis')?.parentElement?.remove();
     window.dalbuTeamRoster?.clear();window.dalbuAdmin?.clear();active=null;
     clearTimeout(reloadTimer);
     if(watcher&&db)void db.removeChannel(watcher);
@@ -32,6 +33,13 @@
   function open(scope){
     stop();active=scope;
     showPanel(true);
+    if(scope==='infectivas'){
+      const action=document.createElement('span'), croquis=document.createElement('a');
+      croquis.id='infectivas-croquis';croquis.className='add';croquis.href='./croquis-3d.html';
+      croquis.target='_blank';croquis.rel='noopener noreferrer';
+      croquis.textContent='Ver croquis 3D';croquis.title='Croquis orientativo de Infectivas (abre otra pestaña)';
+      action.append(' ',croquis);get('add').after(action);
+    }
     get('online-scope-label').textContent=preview?'Demo · '+labels[scope]:labels[scope];
     if(preview){notify('monitoreos',demoRows);notify('puntos',demoPoints);return}
     if(session&&db)void window.dalbuAdmin?.activate(db,labels).catch(()=>{});
