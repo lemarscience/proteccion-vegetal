@@ -29,12 +29,12 @@ body.pv-ensayos{margin:0;background:#eff4ee;color:#183629;min-height:100vh;displ
 .pv-ensayos .ens-link{background:#245b42;color:#fff;text-decoration:none}
 .pv-ensayos .ens-link::after{content:"";position:absolute;inset:0;border-radius:inherit}
 .pv-ensayos .ens-link:focus-visible{outline:2px solid #183c2b;outline-offset:2px}
-.pv-ensayos .ens-anim{isolation:isolate;position:relative;animation:ens-pop 650ms ease both}
+.pv-ensayos .ens-anim{isolation:isolate;position:relative;animation:ens-pop 5s ease-in-out infinite}
 .pv-ensayos .ens-bc{animation-delay:120ms}
-.pv-ensayos .ens-anim::after{content:"";pointer-events:none;position:absolute;top:2px;left:1px;width:31px;height:31px;border-radius:100%;border:1px solid transparent;border-top-color:#c89d3d;opacity:0;animation:ens-orbit 2.5s ease-out 650ms 2}
-.pv-ensayos .ens-bc::after{border-top-color:#74a451;animation-delay:800ms}
-@keyframes ens-pop{from{opacity:.28;transform:translateY(5px) scale(.965)}to{opacity:1;transform:none}}
-@keyframes ens-orbit{0%{opacity:0;transform:rotate(-95deg)}14%,60%{opacity:.85}83%,100%{opacity:0;transform:rotate(265deg)}}
+.pv-ensayos .ens-anim::after{content:"";pointer-events:none;position:absolute;top:2px;left:1px;width:31px;height:31px;border-radius:100%;border:1px solid transparent;border-top-color:#c89d3d;opacity:0;animation:ens-orbit 5s ease-out 140ms infinite}
+.pv-ensayos .ens-bc::after{border-top-color:#74a451;animation-delay:260ms}
+@keyframes ens-pop{0%,100%{opacity:1;transform:none}6%{opacity:.72;transform:translateY(2px) scale(.98)}16%,96%{opacity:1;transform:none}}
+@keyframes ens-orbit{0%{opacity:0;transform:rotate(-95deg)}8%,30%{opacity:.85}44%,100%{opacity:0;transform:rotate(265deg)}}
 .pv-ensayos .ens-footer{display:block;background:#dcece1;color:#213f34;padding:9px 0;font-size:.82rem}
 .pv-ensayos .ens-back{font-size:.86rem;white-space:nowrap}
 .ens-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
