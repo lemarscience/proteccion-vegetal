@@ -6,33 +6,52 @@
 <link rel="stylesheet" href="portal.css">
 <style>
 body.pv-ensayos{margin:0;background:#eff4ee;color:#183629;min-height:100vh;display:flex;flex-direction:column}
-.pv-ensayos main{flex:1;display:block;width:100%}
-.pv-ensayos .ens-hero{background:#153a2d;color:#fff;padding:clamp(24px,5vw,54px) 0}
-.pv-ensayos .ens-kicker{margin:0 0 4px;color:#d4e8c7;font-size:.78rem;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
-.pv-ensayos h1{margin:0;font-size:clamp(2rem,6vw,4rem);letter-spacing:-.04em;line-height:1.04}
-.pv-ensayos .ens-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-top:24px;padding-bottom:26px}
-.pv-ensayos .ens-card{margin:0;min-width:0;padding:20px;border:1px solid #caddce;border-radius:16px;background:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:7px}
-.pv-ensayos .ens-card h2{margin:0;font-size:1.3rem;color:#163a2c}
-.pv-ensayos .ens-card p{margin:0;color:#425b4e;font-size:.95rem}
-.pv-ensayos .ens-status,.pv-ensayos .ens-link{margin-top:auto;padding:5px 9px;border-radius:8px;font-size:.83rem;font-weight:700}
-.pv-ensayos .ens-status{background:#edf2ed;color:#465d51}
+.pv-ensayos main{flex:1;display:grid;place-items:center;width:100%;padding-block:clamp(13px,4vh,36px)}
+.pv-ensayos .ens-picker{width:min(1120px,calc(100% - 32px));display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);overflow:hidden;border:1px solid #d0dfd1;border-radius:24px;background:white;box-shadow:0 17px 52px #143a2520}
+.pv-ensayos .ens-photo{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;min-height:410px;padding:clamp(24px,4vw,50px);background:#18392e;color:#fff}
+.pv-ensayos .ens-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 43%;z-index:-2}
+.pv-ensayos .ens-photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#09251ef2 4%,#102c238c 44%,transparent 82%)}
+.pv-ensayos .ens-kicker{margin:0 0 6px;color:#f5e4a6;font-size:.75rem;font-weight:760;letter-spacing:.1em;text-transform:uppercase}
+.pv-ensayos h1{margin:0;font-size:clamp(2rem,5vw,4rem);line-height:1;letter-spacing:-.045em}
+.pv-ensayos .ens-photo p:last-child{margin:8px 0 0;color:#e1eee5}
+.pv-ensayos .ens-choose{min-width:0;padding:clamp(16px,3.2vw,42px);display:flex;flex-direction:column;justify-content:center;gap:11px}
+.pv-ensayos .ens-choose>h2{margin:0;font-size:clamp(1.35rem,2.8vw,2rem);letter-spacing:-.03em}
+.pv-ensayos .ens-cards{display:grid;grid-template-columns:1fr;gap:9px}
+.pv-ensayos .ens-card{position:relative;min-width:0;margin:0;padding:10px 13px;min-height:75px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px;border:1px solid #d0e0d3;border-radius:13px;background:#f7faf6}
+.pv-ensayos .ens-card.is-link:hover,.pv-ensayos .ens-card.is-link:focus-within{border-color:#85a98b;background:#edf6eb}
+.pv-ensayos .ens-card h3{margin:0;line-height:1.07;font-size:1.13rem;color:#173b2c}
+.pv-ensayos .ens-card p{margin:5px 0 0;color:#466155;font-size:.87rem}
+.pv-ensayos .ens-identity{display:flex;align-items:center;gap:8px;min-width:0}
+.pv-ensayos .ens-wordmark{display:block;width:min(170px,100%);height:37px;object-fit:contain;object-position:left center}
+.pv-ensayos .ens-cotton{width:35px;height:35px;display:block;object-fit:contain;flex:none}
+.pv-ensayos .ens-identity em{color:#427545;font-style:normal}
+.pv-ensayos .ens-status,.pv-ensayos .ens-link{white-space:nowrap;padding:4px 7px;border-radius:7px;font-size:.74rem;font-weight:700;color:#38594b;background:#e6efe5}
 .pv-ensayos .ens-link{background:#245b42;color:#fff;text-decoration:none}
-.pv-ensayos .ens-link:hover,.pv-ensayos .ens-link:focus-visible{background:#163b2b}
-.pv-ensayos .ens-footer{display:block;background:#dcece1;color:#213f34;padding:10px 0;font-size:.82rem}
+.pv-ensayos .ens-link::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.pv-ensayos .ens-link:focus-visible{outline:2px solid #183c2b;outline-offset:2px}
+.pv-ensayos .ens-anim{isolation:isolate;position:relative;animation:ens-pop 650ms ease both}
+.pv-ensayos .ens-bc{animation-delay:120ms}
+.pv-ensayos .ens-anim::after{content:"";pointer-events:none;position:absolute;top:2px;left:1px;width:31px;height:31px;border-radius:100%;border:1px solid transparent;border-top-color:#c89d3d;opacity:0;animation:ens-orbit 2.5s ease-out 650ms 2}
+.pv-ensayos .ens-bc::after{border-top-color:#74a451;animation-delay:800ms}
+@keyframes ens-pop{from{opacity:.28;transform:translateY(5px) scale(.965)}to{opacity:1;transform:none}}
+@keyframes ens-orbit{0%{opacity:0;transform:rotate(-95deg)}14%,60%{opacity:.85}83%,100%{opacity:0;transform:rotate(265deg)}}
+.pv-ensayos .ens-footer{display:block;background:#dcece1;color:#213f34;padding:9px 0;font-size:.82rem}
 .pv-ensayos .ens-back{font-size:.86rem;white-space:nowrap}
-@media(max-width:680px){.pv-ensayos .ens-cards{grid-template-columns:1fr;gap:8px;padding-top:12px;padding-bottom:12px}.pv-ensayos .ens-card{padding:12px 14px}.pv-ensayos .ens-hero{padding:20px 0}}
+.ens-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:670px){.pv-ensayos .ens-picker{grid-template-columns:1fr;border-radius:17px;width:calc(100% - 22px)}.pv-ensayos .ens-photo{min-height:0;height:clamp(85px,19dvh,150px);padding:12px 15px}.pv-ensayos .ens-photo p:last-child{display:none}.pv-ensayos .ens-choose{padding:11px 10px;gap:7px}.pv-ensayos .ens-cards{gap:6px}.pv-ensayos .ens-card{padding:6px 8px;min-height:57px}.pv-ensayos .ens-card p{font-size:.77rem}.pv-ensayos .ens-wordmark{height:29px}.pv-ensayos .ens-cotton{width:27px;height:27px}.pv-ensayos .ens-anim::after{width:24px;height:24px}}
+@media(prefers-reduced-motion:reduce){.pv-ensayos .ens-anim,.pv-ensayos .ens-anim::after{animation:none}}
 </style>
 </head>
 <body class="pv-ensayos">
 <header><div class="mast"><nav class="wrap" aria-label="Navegación principal"><a href="index.html#inicio" class="brand" aria-label="Volver al inicio de Protección Vegetal"><img class="mark" src="imagenes/proteccion-vegetal.svg?v=3#encabezado" width="40" height="40" alt=""><span class="nombre-pv">Protección Vegetal</span></a><a href="index.html#inicio" class="ens-back">← Inicio</a></nav></div></header>
 <main>
-<section class="ens-hero" aria-labelledby="ens-titulo"><div class="wrap"><p class="ens-kicker">Protección Vegetal · FCA UNNE</p><h1 id="ens-titulo">Ensayos</h1></div></section>
-<div class="wrap ens-cards">
-<article class="ens-card"><h2>DalbuTrack</h2><p>Cuaderno de campo para ensayos de maíz.</p><span class="ens-status">Próximamente</span></article>
-<article class="ens-card"><h2>BioCotton</h2><p>Ensayo de bioestimulantes en algodón.</p><a class="ens-link" href="https://lemarscience.github.io/biocotton/?origen=proteccion-vegetal">Abrir BioCotton <span aria-hidden="true">↗</span></a></article>
-<article class="ens-card"><h2>Próximo ensayo</h2><p>Nombre por confirmar.</p><span class="ens-status">Pendiente</span></article>
-</div>
-</main>
-<footer class="ens-footer"><div class="wrap">Protección Vegetal · FCA UNNE · © 2026</div></footer>
-</body>
-</html>
+<section class="ens-picker" aria-labelledby="ens-titulo">
+<div class="ens-photo"><img src="imagenes/ensayos-maiz.jpg" alt=""><p class="ens-kicker">Protección Vegetal · FCA UNNE</p><h1 id="ens-titulo">Ensayos</h1><p>Proyectos y cuadernos de campo.</p></div>
+<div class="ens-choose"><h2>Elegí un ensayo</h2>
+<div class="ens-cards">
+<article class="ens-card"><div><h3 class="ens-identity ens-anim"><img class="ens-wordmark" src="imagenes/ensayo-dalbutrack.svg" alt=""><span class="ens-sr">DalbuTrack</span></h3><p>Cuaderno de campo para ensayos de maíz.</p></div><span class="ens-status">Próximamente</span></article>
+<article class="ens-card is-link"><div><h3 class="ens-identity ens-anim ens-bc"><img class="ens-cotton" src="imagenes/ensayo-biocotton.svg" alt=""><span>Bio<em>Cotton</em></span></h3><p>Bioestimulantes en algodón.</p></div><a class="ens-link" href="https://lemarscience.github.io/biocotton/?origen=proteccion-vegetal">Abrir BioCotton <span aria-hidden="true">↗</span></a></article>
+<article class="ens-card"><div><h3>Próximo ensayo</h3><p>Nombre por confirmar.</p></div><span class="ens-status">Pendiente</span></article>
+</div></div></section>
+</main><footer class="ens-footer"><div class="wrap">Protección Vegetal · FCA UNNE · © 2026</div></footer>
+</body></html>
