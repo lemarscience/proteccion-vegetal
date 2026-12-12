@@ -38,12 +38,12 @@ const STAGE_MODELS=Object.freeze({
  V12:Object.freeze({leaves:12,height:1.35,reach:.52,fill:'#2a673f',stem:'#224f32'})
 });
 const UNRECORDED_MAIZE=Object.freeze({leaves:4,height:.49,reach:.26,fill:'#659456',stem:'#41694b'});
-const compactModels=new Map();
+const compactModels=new Map(), desktopModels=new Map();
 function displayModel(stage,compact){
  const base=stageModel(stage)||UNRECORDED_MAIZE;
- if(!compact)return base;
- if(!compactModels.has(base))compactModels.set(base,Object.freeze({...base,height:base.height*.63,reach:base.reach*.55}));
- return compactModels.get(base);
+ const cache=compact?compactModels:desktopModels;
+ if(!cache.has(base))cache.set(base,Object.freeze({...base,height:base.height*(compact?.63:.88),reach:base.reach*(compact?.55:.82)}));
+ return cache.get(base);
 }
 const validPosition=(b,r,n)=>Number.isInteger(b)&&b>=1&&b<=BLOCKS&&Number.isInteger(r)&&r>=1&&r<=ROWS&&Number.isInteger(n)&&n>=1&&n<=PLANTS;
 const plantNumber=(b,r,n)=>(b-1)*ROWS*PLANTS+(r-1)*PLANTS+n;
@@ -115,10 +115,6 @@ function previewPlant(b,r,n){
  pickedTouch={b,r,n};hoverPoint=null;tooltipSelection=false;hideTooltip();
  updateTouch();touchCard.hidden=false;requestDraw();
 }
-function choosePlant(b,r,n,touching){
- if(touching){previewPlant(b,r,n);return;}
- hideTouch();confirmPlant(b,r,n);
-}
 touchOpen.addEventListener('click',()=>{if(!pickedTouch)return;const {b,r,n}=pickedTouch;confirmPlant(b,r,n);tooltipSelection=false;requestDraw();});
 touchDismiss.addEventListener('click',hideTouch);
 function hideTooltip(){tooltip.hidden=true;canvas.classList.remove('plant-pointer');}
@@ -180,7 +176,7 @@ function select(b,r=0,g=0,p=0){
 }
 block.addEventListener('change',()=>select(+block.value));row.addEventListener('change',()=>select(state.block,+row.value));
 group.addEventListener('change',()=>select(state.block,state.row,+group.value));
-plant.addEventListener('change',()=>{const p=+plant.value;select(state.block,state.row,p?groupOf(p):state.group,p);if(p)choosePlant(state.block,state.row,p,coarsePointer.matches);});
+plant.addEventListener('change',()=>{const p=+plant.value;select(state.block,state.row,p?groupOf(p):state.group,p);if(p)previewPlant(state.block,state.row,p);});
 const minZoom=.70,maxZoom=3.2;
 function zoom(f){state.zoom=clamp(state.zoom*f,minZoom,maxZoom);$('zoom-level').textContent=Math.round(state.zoom*100)+' %';requestDraw();}
 function refreshCamera(){
@@ -340,10 +336,10 @@ function spotAt(point){
   }
   return found;
 }
-function pick(point,touching=false){
+function pick(point){
   if(state.frame){cancelAnimationFrame(state.frame);draw();}
   const found=spotAt(point);
-  if(found){select(found.block,found.row,found.group,found.plant);choosePlant(found.block,found.row,found.plant,touching);return;}
+  if(found){select(found.block,found.row,found.group,found.plant);previewPlant(found.block,found.row,found.plant);return;}
   const floor=[...floors].reverse().find(x=>pointInPolygon(point.x,point.y,x.poly));
   if(floor)select(floor.block);
 }
@@ -379,7 +375,7 @@ function release(e,cancelled=false){
   state.pointers.delete(e.pointerId);
   if(!state.pointers.size){
     canvas.classList.remove('dragging');
-    if(!cancelled&&!state.moved&&!state.paused)pick(point,e.pointerType==='touch');
+    if(!cancelled&&!state.moved&&!state.paused)pick(point);
   }
 }
 canvas.addEventListener('pointerup',e=>release(e));
@@ -398,7 +394,7 @@ canvas.addEventListener('keydown',e=>{
   else if(e.key==='-'||e.key==='−')zoom(1/1.2);
   else if(e.key==='0')resetCamera();
   else if(e.key==='Escape'){hoverPoint=null;tooltipSelection=false;hideTooltip();return;}
-  else if((e.key==='Enter'||e.key===' ')&&state.plant&&!e.repeat)confirmPlant(state.block,state.row,state.plant);
+  else if((e.key==='Enter'||e.key===' ')&&state.plant&&!e.repeat){previewPlant(state.block,state.row,state.plant);touchOpen.focus();}
   else return;
   e.preventDefault();refreshCamera();
 });
