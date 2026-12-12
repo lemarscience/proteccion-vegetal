@@ -17,10 +17,10 @@
   let session=null, active=null, watcher=null, preview=false, generation=0, reloadTimer=0;
   let demoRows=[],demoPoints=[];
   const notify=(table,rows)=>window.dispatchEvent(new CustomEvent('dalbu:'+table,{detail:rows}));
-  let sketch=null;
+  let sketch=null, releasePlantBridge=null;
   function closeSketch(){
     if(!sketch)return;
-    const current=sketch;sketch=null;
+    const current=sketch;sketch=null;releasePlantBridge?.();releasePlantBridge=null;
     if(current.open)current.close();
     current.remove();
   }
@@ -30,10 +30,11 @@
     const bar=document.createElement('div');bar.className='infectivas-sketch-bar';
     const heading=document.createElement('strong');heading.textContent='Infectivas';
     const back=document.createElement('button');back.type='button';back.textContent='Volver a ensayos';
-    const frame=document.createElement('iframe');frame.title='Croquis 3D de Infectivas';frame.src='./croquis-3d.html?embed=1&v=2';
+    const frame=document.createElement('iframe');frame.title='Croquis 3D de Infectivas';frame.src='./croquis-3d.html?embed=1&v=3';
     const leave=()=>{closeSketch();preview=false;if(session)void showScopes();else{stop();showPanel(false);wizard('trials');}};
     back.addEventListener('click',leave);dialog.addEventListener('cancel',e=>{e.preventDefault();leave();});
     bar.append(heading,back);dialog.append(bar,frame);document.body.append(dialog);sketch=dialog;
+    releasePlantBridge=window.dalbuPlantBridge?.attach(frame,{db:session?db:null,preview});
     dialog.showModal();back.focus();
   }
   function stop(){
