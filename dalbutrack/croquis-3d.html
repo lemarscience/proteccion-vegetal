@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Croquis 3D orientativo del diseño de ensayo.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Croquis 3D · DalbuTrack</title>
+<link rel="stylesheet" href="croquis-3d.css?v=1">
+<script defer src="croquis-3d.js?v=1"></script>
+</head>
+<body>
+<header class="top"><div class="container top-inner">
+<a class="brand" href="./" aria-label="Volver a DalbuTrack"><span class="mark" aria-hidden="true">D</span> DalbuTrack</a>
+<a class="back" href="../ensayos.html">‹ Ensayos</a>
+</div></header>
+<main class="container">
+<section class="intro" aria-labelledby="title">
+<div><p class="eyebrow">INFECTIVAS · DISEÑO DEL ENSAYO</p><h1 id="title">Croquis 3D</h1><p>Recorré los cuatro bloques y ubicá cada hilera, grupo y planta.</p></div>
+<span class="note-badge">Croquis orientativo · sin asignaciones reales</span>
+</section>
+<div class="layout">
+<section class="stage-card" aria-label="Modelo 3D">
+<div class="stage-top"><h2 id="stage-title">Vista general</h2><div class="stage-actions">
+<button type="button" id="view-overall" aria-pressed="true">Conjunto</button>
+<button type="button" id="view-top" aria-pressed="false">Superior</button>
+<button type="button" id="reset">Restablecer</button>
+</div></div>
+<div class="stage"><canvas id="scene" tabindex="0" aria-label="Croquis interactivo" aria-describedby="scene-help"><p>Tu navegador no puede dibujar el croquis. Podés recorrer sus posiciones usando los selectores.</p></canvas></div>
+<div class="stage-bottom"><p id="scene-help">Arrastrá para girar; rueda o pellizco para acercar. Con el teclado: flechas, +, − y 0.</p>
+<div class="zoom" aria-label="Zoom del modelo"><button type="button" id="zoom-out" aria-label="Alejar">−</button><output id="zoom-level">100 %</output><button type="button" id="zoom-in" aria-label="Acercar">+</button></div>
+</div>
+</section>
+<aside class="inspector" aria-label="Posición y referencias">
+<section class="side-card">
+<p class="eyebrow">EXPLORAR</p><h2>Ubicar posición</h2>
+<div class="fields">
+<label for="block">Bloque<select id="block"><option value="0">Todos los bloques</option></select></label>
+<label for="row">Hilera<select id="row" disabled><option value="0">Todas las hileras</option></select></label>
+<label for="group">Grupo<select id="group" disabled><option value="0">Todos los grupos</option></select></label>
+<label for="plant">Planta<select id="plant" disabled><option value="0">Todas las plantas</option></select></label>
+</div>
+<div class="position" id="position" aria-live="polite" aria-atomic="true">
+<strong id="position-key">B1–B4</strong><span id="position-info">4 bloques · 784 posiciones</span>
+</div>
+</section>
+<section class="side-card facts" aria-labelledby="fact-title">
+<p class="eyebrow">REFERENCIAS</p><h2 id="fact-title">Por bloque</h2>
+<dl><div><dt>4,20 × 8 m</dt><dd>Dimensiones del túnel</dd></div><div><dt>7 × 28</dt><dd>Hileras × posiciones</dd></div><div><dt>0,50 / 0,25 m</dt><dd>Entre hileras / entre plantas</dd></div><div><dt>196</dt><dd>Posiciones por bloque</dd></div></dl>
+<p>Bloques y orientación ilustrativos. No representan distancias entre túneles ni ubicaciones reales.</p>
+</section>
+</aside>
+</div>
+<section class="materials" aria-label="Materiales previstos">
+<div><p class="eyebrow">MATERIALES PREVISTOS</p><h2>5 híbridos + testigo</h2></div>
+<p>Los grupos de cuatro son referencias de ubicación. Hay siete grupos por hilera: seis corresponden a los materiales previstos y queda un grupo por definir. El croquis no asigna materiales a posiciones.</p>
+</section>
+<noscript><p>Activá JavaScript para explorar el croquis. Hay 4 bloques de 7 hileras × 28 posiciones, con 7 grupos de 4 por hilera.</p></noscript>
+</main>
+<footer class="footer"><div class="container">DalbuTrack · Protección Vegetal · FCA UNNE</div></footer>
+</body></html>
