@@ -4,3 +4,5 @@
 @media(max-width:720px){.container{width:calc(100% - 24px)}.top-inner{min-height:53px}.layout{grid-template-columns:1fr;gap:10px}.intro{display:block;padding-bottom:11px}.note-badge{display:inline-block;margin-top:9px}.inspector{grid-template-columns:1fr 1fr;gap:9px}.side-card{padding:10px}.stage-top,.stage-bottom{padding-block:7px}canvas{height:clamp(250px,47dvh,475px)}.materials{align-items:start}}
 @media(max-width:480px){.inspector{grid-template-columns:1fr}.stage-top{align-items:start;flex-direction:column}.stage-actions button,.zoom button{min-height:38px}.stage-bottom p{font-size:.7rem}.intro p:not(.eyebrow){font-size:.82rem}.materials{display:block}.materials>p{margin-top:6px}.fields select{min-height:43px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.croquis-embedded .top{display:none}

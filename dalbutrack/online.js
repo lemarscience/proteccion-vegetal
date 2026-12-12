@@ -17,9 +17,28 @@
   let session=null, active=null, watcher=null, preview=false, generation=0, reloadTimer=0;
   let demoRows=[],demoPoints=[];
   const notify=(table,rows)=>window.dispatchEvent(new CustomEvent('dalbu:'+table,{detail:rows}));
+  let sketch=null;
+  function closeSketch(){
+    if(!sketch)return;
+    const current=sketch;sketch=null;
+    if(current.open)current.close();
+    current.remove();
+  }
+  function showSketch(){
+    showPanel(false);login.hidden=true;login.inert=true;
+    const dialog=document.createElement('dialog');dialog.id='infectivas-sketch';dialog.setAttribute('aria-label','Croquis 3D de Infectivas');
+    const bar=document.createElement('div');bar.className='infectivas-sketch-bar';
+    const heading=document.createElement('strong');heading.textContent='Infectivas';
+    const back=document.createElement('button');back.type='button';back.textContent='Volver a ensayos';
+    const frame=document.createElement('iframe');frame.title='Croquis 3D de Infectivas';frame.src='./croquis-3d.html?embed=1&v=2';
+    const leave=()=>{closeSketch();preview=false;if(session)void showScopes();else{stop();showPanel(false);wizard('trials');}};
+    back.addEventListener('click',leave);dialog.addEventListener('cancel',e=>{e.preventDefault();leave();});
+    bar.append(heading,back);dialog.append(bar,frame);document.body.append(dialog);sketch=dialog;
+    dialog.showModal();back.focus();
+  }
   function stop(){
     generation++;
-    get('infectivas-croquis')?.parentElement?.remove();
+    closeSketch();
     window.dalbuTeamRoster?.clear();window.dalbuAdmin?.clear();active=null;
     clearTimeout(reloadTimer);
     if(watcher&&db)void db.removeChannel(watcher);
@@ -31,15 +50,10 @@
     get('online-status-label').textContent=preview?'Vista previa local':visible?'Conectando…':'DalbuTrack';
   }
   function open(scope){
-    stop();active=scope;
+    stop();
+    if(scope==='infectivas'){showSketch();return;}
+    active=scope;
     showPanel(true);
-    if(scope==='infectivas'){
-      const action=document.createElement('span'), croquis=document.createElement('a');
-      croquis.id='infectivas-croquis';croquis.className='add';croquis.href='./croquis-3d.html';
-      croquis.target='_blank';croquis.rel='noopener noreferrer';
-      croquis.textContent='Ver croquis 3D';croquis.title='Croquis orientativo de Infectivas (abre otra pestaña)';
-      action.append(' ',croquis);get('add').after(action);
-    }
     get('online-scope-label').textContent=preview?'Demo · '+labels[scope]:labels[scope];
     if(preview){notify('monitoreos',demoRows);notify('puntos',demoPoints);return}
     if(session&&db)void window.dalbuAdmin?.activate(db,labels).catch(()=>{});

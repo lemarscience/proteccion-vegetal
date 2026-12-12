@@ -1,5 +1,6 @@
 'use strict';
 (() => {
+if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('croquis-embedded');
 const WIDTH=4.2,LENGTH=8, ROWS=7, PLANTS=28, PER_GROUP=4, GROUPS=7, BLOCKS=4;
 const ROW_GAP=.50, POSITION_GAP=.25;
 const ROW_MARGIN=(WIDTH-(ROWS-1)*ROW_GAP)/2;
