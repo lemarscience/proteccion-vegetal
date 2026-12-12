@@ -11,7 +11,7 @@
   const enabled=/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(config.url||'')&&(/^sb_publishable_/.test(config.publishableKey||''));
   let db=null, dbLoad=null;
   const hasScope=scope=>Object.prototype.hasOwnProperty.call(labels,scope);
-  let step='pin', demoUnlocked=false, linked=null, pendingScope=null;
+  let step='trials', demoUnlocked=false, linked=null, pendingScope=null, entryRun=0;
   const entryKey = new URLSearchParams(window.location.hash.slice(1)).get('equipo');
   if(entryKey)window.history.replaceState(null,'',window.location.pathname+window.location.search);
   let session=null, active=null, watcher=null, preview=false, generation=0, reloadTimer=0;
@@ -86,15 +86,14 @@
     get('online-open').disabled=!!error||!items.length;
     status.textContent=error?'No se pudieron verificar las asignaciones.':items.length?'Elegí el ensayo que querés abrir.':'Esta cuenta todavía no tiene ensayos asignados.';
   }
-  const demoViews={pin:'demo-pin-form',trials:'demo-trials',treatment:'demo-treatment',profile:'linked-profile'};
+  const demoViews={trials:'demo-trials',treatment:'demo-treatment',profile:'linked-profile'};
   function wizard(next){
     step=next;get('demo-wizard').hidden=false;liveForm.hidden=true;scopeForm.hidden=true;
     Object.entries(demoViews).forEach(([key,id])=>get(id).hidden=next!==key);
-    get('demo-back').hidden=next==='pin';get('demo-keys').hidden=next==='pin'||next==='profile';
-    get('sign-heading').textContent={trials:'Elegí un ensayo',treatment:'Elegí un tratamiento',pin:'Entrá a DalbuTrack',profile:'Elegí tu perfil'}[next];
+    get('demo-back').hidden=next==='trials';get('demo-keys').hidden=next==='profile';
+    get('sign-heading').textContent={trials:'Elegí un ensayo',treatment:'Elegí un tratamiento',profile:'Elegí tu perfil'}[next];
     status.textContent=linked?(next==='profile'?labels[pendingScope]:'Acceso privado del equipo.'):entryKey?'Enlace privado del equipo.':next==='treatment'?'Curasemillas · demostración sin datos reales.':'Demostración sin datos reales.';
-    if(next==='pin'){get('demo-pin').value='';get('demo-pin').focus();}
-    else get(demoViews[next]).querySelector('button:not([hidden])')?.focus();
+    get(demoViews[next]).querySelector('button:not([hidden])')?.focus();
   }
   function demoOpen(scope){if(!demoUnlocked||!hasScope(scope))return;if(linked){if(!linked.scopes.includes(scope))return;pendingScope=scope;wizard('profile');return;}preview=true;demoRows=[];demoPoints=[];open(scope);}
   get('demo-trials').querySelectorAll('[data-trial]').forEach(b=>b.onclick=()=>{if(!demoUnlocked)return;const trial=b.dataset.trial;if(trial==='curasemillas')wizard('treatment');else demoOpen(trial);});
@@ -103,31 +102,31 @@
     for(const b of get('demo-trials').querySelectorAll('[data-trial]')) b.hidden=!!linked&&!linked.scopes.some(s=>s===b.dataset.trial||s.startsWith(b.dataset.trial+'/'));
     for(const b of get('demo-treatment').querySelectorAll('[data-treatment]'))b.hidden=!!linked&&!linked.scopes.includes('curasemillas/'+b.dataset.treatment);
   }
-  get('demo-pin-form').onsubmit=async e=>{
-    e.preventDefault();const pin=get('demo-pin'),button=get('demo-pin-form').querySelector('button');if(button.disabled)return;
-    const ok=pin.value.trim()==='1212';pin.value='';if(!ok){status.textContent='Código incorrecto.';pin.focus();return;}
-    if(entryKey){
-      if(!enabled||!(/^[a-f0-9]{64}$/).test(entryKey)){status.textContent='El enlace privado no es válido.';return;}
-      button.disabled=true;status.textContent='Verificando el acceso privado...';
-      try{
-        await getDb();const {data,error}=await db.rpc('dalbu_device_profile',{entry_key:entryKey});const record=Array.isArray(data)?data[0]:null;
-        if(error||!record||typeof record.login_id!=='string'||typeof record.display_name!=='string'){status.textContent='El enlace privado no es válido o venció. Pedí uno nuevo.';return;}
-        const scopes=(record.scopes||[]).filter(hasScope);if(!scopes.length){status.textContent='La cuenta no tiene ensayos asignados.';return;}
-        linked={loginId:record.login_id,scopes,name:record.display_name};get('linked-profile-name').textContent=linked.name;
-        const img=get('linked-profile-photo');const photo=record.avatar_data;img.hidden=true;img.removeAttribute('src');
-        if(typeof photo==='string'&&photo.length<=200000&&/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(photo)){img.src=photo;img.hidden=false;}
-      }catch{status.textContent='No se pudo conectar. Probá otra vez.';return;}finally{button.disabled=false;}
-    }
-    demoUnlocked=true;filterChoices();wizard('trials');
-  };
-  get('demo-back').onclick=()=>{if(step==='profile'){wizard(pendingScope?.startsWith('curasemillas/')?'treatment':'trials');return;}if(step==='treatment'){wizard('trials');return;}demoUnlocked=false;wizard('pin');};
+  async function prepareEntry(){
+    const run=++entryRun;linked=null;pendingScope=null;demoUnlocked=false;
+    if(!entryKey){demoUnlocked=true;filterChoices();wizard('trials');return;}
+    get('demo-wizard').hidden=true;liveForm.hidden=true;scopeForm.hidden=true;
+    get('sign-heading').textContent='Elegí un ensayo';
+    if(!enabled||!(/^[a-f0-9]{64}$/).test(entryKey)){status.textContent='El enlace privado no es válido.';return;}
+    status.textContent='Verificando el acceso privado...';
+    try{
+      await getDb();const {data,error}=await db.rpc('dalbu_device_profile',{entry_key:entryKey});if(run!==entryRun)return;const record=Array.isArray(data)?data[0]:null;
+      if(error||!record||typeof record.login_id!=='string'||typeof record.display_name!=='string'){status.textContent='El enlace privado no es válido o venció.';return;}
+      const scopes=(record.scopes||[]).filter(hasScope);if(!scopes.length){status.textContent='La cuenta no tiene ensayos asignados.';return;}
+      linked={loginId:record.login_id,scopes,name:record.display_name};get('linked-profile-name').textContent=linked.name;
+      const img=get('linked-profile-photo');const photo=record.avatar_data;img.hidden=true;img.removeAttribute('src');
+      if(typeof photo==='string'&&photo.length<=200000&&/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(photo)){img.src=photo;img.hidden=false;}
+      demoUnlocked=true;filterChoices();wizard('trials');
+    }catch{if(run===entryRun)status.textContent='No se pudo conectar. Volvé a abrir tu enlace.';}
+  }
+  get('demo-back').onclick=()=>{if(step==='profile'){wizard(pendingScope?.startsWith('curasemillas/')?'treatment':'trials');return;}if(step==='treatment')wizard('trials');};
   get('linked-profile-button').onclick=()=>{if(!linked||!pendingScope)return;get('demo-wizard').hidden=true;liveForm.hidden=false;get('sign-heading').textContent='Ingresá tu contraseña';get('online-person-name').textContent=linked.name;status.textContent='Ensayo: '+labels[pendingScope];get('online-password').focus();};
   get('online-back').onclick=()=>{get('online-password').value='';wizard('profile');};
   window.addEventListener('keydown',e=>{
     if(!demoUnlocked||get('demo-wizard').hidden||login.hidden|| (step!=='trials'&&step!=='treatment') || e.ctrlKey||e.altKey||e.metaKey||e.repeat||!/^([1-4])$/.test(e.key))return;
     const choice=get(demoViews[step]).querySelectorAll('button:not([hidden])')[Number(e.key)-1];if(choice){e.preventDefault();choice.click();}
   });
-  get('online-signin').disabled=!enabled;if(entryKey){status.textContent='Enlace privado del equipo.';}
+  get('online-signin').disabled=!enabled;
   liveForm.onsubmit=async e=>{
     e.preventDefault();if(!enabled||!linked||!pendingScope)return;
     const button=get('online-signin');button.disabled=true;
@@ -144,7 +143,7 @@
   const back=async()=>{
     preview=false;stop();showPanel(false);liveForm.hidden=false;scopeForm.hidden=true;
     if(db&&session)await db.auth.signOut({scope:'local'});
-    session=null;linked=null;pendingScope=null;demoUnlocked=false;filterChoices();wizard('pin');
+    session=null;await prepareEntry();
   };
   out.onclick=back;get('online-logout').onclick=back;
   get('online-switch').onclick=()=>{if(preview){preview=false;stop();showPanel(false);wizard('trials');}else if(session)void showScopes();};
@@ -159,7 +158,7 @@
       script.onload=()=>{clearTimeout(timer);try{
         db=window.supabase.createClient(config.url,config.publishableKey,{auth:{persistSession:false,detectSessionInUrl:false}});
         db.auth.onAuthStateChange((event,newSession)=>{
-          if(event==='SIGNED_OUT'){session=null;linked=null;pendingScope=null;stop();showPanel(false);demoUnlocked=false;filterChoices();wizard('pin');}
+          if(event==='SIGNED_OUT'&&session){session=null;stop();showPanel(false);void prepareEntry();}
           if(event==='TOKEN_REFRESHED')session=newSession;
         });
         resolve(db);
@@ -168,4 +167,5 @@
     }).catch(error=>{dbLoad=null;throw error;});
     return dbLoad;
   }
+  void prepareEntry();
 })();
