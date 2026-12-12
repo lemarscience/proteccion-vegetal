@@ -1,0 +1,6 @@
+.stage{position:relative}
+.croquis-plant-tip{position:absolute;z-index:2;pointer-events:none;max-width:min(240px,calc(100% - 16px));box-sizing:border-box;background:#15382c;color:#fff;padding:7px 10px;border-radius:9px;font:600 .74rem/1.32 system-ui,sans-serif;box-shadow:0 4px 16px #15382c38;overflow-wrap:anywhere}
+.croquis-plant-tip[hidden]{display:none}
+.croquis-plant-tip strong,.croquis-plant-tip span{display:block}
+.croquis-plant-tip span{margin-top:1px;color:#f8d785;font-size:.81rem;font-weight:750}
+canvas.plant-pointer:not(.dragging){cursor:pointer}
