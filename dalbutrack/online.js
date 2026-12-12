@@ -9,7 +9,8 @@
   };
   const config=window.DALBUTRACK_CONFIG||{};
   const enabled=/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(config.url||'')&&(/^sb_publishable_/.test(config.publishableKey||''));
-  const db=enabled&&window.supabase?.createClient(config.url,config.publishableKey,{auth:{persistSession:false,detectSessionInUrl:false}});
+  let db=null, dbLoad=null;
+  const hasScope=scope=>Object.prototype.hasOwnProperty.call(labels,scope);
   let step='trials', requestedScope=null, demoProfile=null;
   let session=null, active=null, watcher=null, preview=false, generation=0, reloadTimer=0;
   let demoRows=[],demoPoints=[];
@@ -76,7 +77,7 @@
     const token=generation;
     const {data,error}=await db.from('trial_access').select('scope');
     if(token!==generation)return;
-    const items=(data||[]).filter(e=>Object.hasOwn(labels,e.scope));
+    const items=(data||[]).filter(e=>hasScope(e.scope));
     if(!error&&requestedScope&&items.some(e=>e.scope===requestedScope)){open(requestedScope);return;}
     trial.replaceChildren(...items.map(e=>new Option(labels[e.scope],e.scope)));
     get('online-open').disabled=!!error||!items.length;
@@ -86,7 +87,7 @@
     step=next;get('demo-wizard').hidden=false;liveForm.hidden=true;scopeForm.hidden=true;
     const views={trials:'demo-trials',treatment:'demo-treatment',profiles:'demo-profiles',pin:'demo-pin-form'};
     Object.entries(views).forEach(([key,id])=>get(id).hidden=next!==key);
-    get('demo-back').hidden=next==='trials';get('demo-real').hidden=next!=='pin'||!db;
+    get('demo-back').hidden=next==='trials';get('demo-real').hidden=next!=='pin'||!enabled;
     get('sign-heading').textContent={trials:'Elegí un ensayo',treatment:'Elegí un tratamiento',profiles:'Elegí un perfil',pin:'Ingresá la contraseña'}[next];
     status.textContent=next==='pin'?(labels[requestedScope]+' · '+demoProfile+' · Sin datos reales'):next==='profiles'?labels[requestedScope]+' · Perfiles de demostración.':'Demostración sin datos reales.';
     if(next==='pin'){get('demo-pin').value='';get('demo-pin').focus();}
@@ -97,17 +98,18 @@
     requestedScope=b.dataset.trial;demoProfile=null;
     if(requestedScope==='curasemillas'){get('demo-treatment-select').value='';wizard('treatment');}else wizard('profiles');
   });
-  get('demo-treatment').onsubmit=e=>{e.preventDefault();const scope='curasemillas/'+get('demo-treatment-select').value;if(Object.hasOwn(labels,scope)){requestedScope=scope;wizard('profiles');}};
+  get('demo-treatment').onsubmit=e=>{e.preventDefault();const scope='curasemillas/'+get('demo-treatment-select').value;if(hasScope(scope)){requestedScope=scope;wizard('profiles');}};
   get('demo-profiles').querySelectorAll('[data-profile]').forEach(b=>b.onclick=()=>{demoProfile=b.dataset.profile;wizard('pin');});
-  get('demo-pin-form').onsubmit=e=>{e.preventDefault();const pin=get('demo-pin');const ok=pin.value==='1212';pin.value='';if(!ok){status.textContent='Contraseña de demostración incorrecta.';pin.focus();return;}if(!Object.hasOwn(labels,requestedScope)||!demoProfile)return;preview=true;demoRows=[];demoPoints=[];open(requestedScope);};
+  get('demo-pin-form').onsubmit=e=>{e.preventDefault();const pin=get('demo-pin');const ok=pin.value.trim()==='1212';pin.value='';if(!ok){status.textContent='Contraseña de demostración incorrecta.';pin.focus();return;}if(!hasScope(requestedScope)||!demoProfile)return;preview=true;demoRows=[];demoPoints=[];open(requestedScope);};
   get('demo-back').onclick=()=>{if(step==='pin'){wizard('profiles');return;}if(step==='profiles'&&requestedScope?.startsWith('curasemillas/')){wizard('treatment');return;}requestedScope=null;wizard('trials');};
-  get('demo-real').onclick=()=>{if(!db)return;get('demo-wizard').hidden=true;liveForm.hidden=false;get('sign-heading').textContent='Ingresá con tu cuenta';status.textContent='Solo para cuentas habilitadas en DalbuTrack.';get('online-email').focus();};
+  get('demo-real').onclick=()=>{if(!enabled)return;get('demo-wizard').hidden=true;liveForm.hidden=false;get('sign-heading').textContent='Ingresá con tu cuenta';status.textContent='Solo para cuentas habilitadas en DalbuTrack.';get('online-email').focus();};
   get('online-back').onclick=()=>{get('online-password').value='';wizard('pin');};
-  get('online-signin').disabled=!db;
+  get('online-signin').disabled=!enabled;
   liveForm.onsubmit=async e=>{
-    e.preventDefault();if(!db)return;
+    e.preventDefault();if(!enabled)return;
     const button=get('online-signin');button.disabled=true;
     try{
+      await getDb();
       const {data,error}=await db.auth.signInWithPassword({email:get('online-email').value.trim(),password:get('online-password').value});
       get('online-password').value='';
       if(error){status.textContent='No se pudo iniciar sesión. Revisá tu cuenta y contraseña.';return}
@@ -115,7 +117,7 @@
     }catch{status.textContent='No se pudo conectar.'}
     finally{button.disabled=false}
   };
-  scopeForm.onsubmit=e=>{e.preventDefault();if(session&&Object.hasOwn(labels,trial.value))open(trial.value)};
+  scopeForm.onsubmit=e=>{e.preventDefault();if(session&&hasScope(trial.value))open(trial.value)};
   const back=async()=>{
     preview=false;stop();showPanel(false);liveForm.hidden=false;scopeForm.hidden=true;
     if(db&&session)await db.auth.signOut({scope:'local'});
@@ -123,12 +125,24 @@
   };
   out.onclick=back;get('online-logout').onclick=back;
   get('online-switch').onclick=()=>{if(preview)back();else if(session){requestedScope=null;get('sign-heading').textContent='Elegí un ensayo asignado';void showScopes();}};
-  window.addEventListener('dalbu:ready',()=>{if(!app.hidden)app.inert=false;else login.inert=false},{once:true});
-  if(db){
-    db.auth.onAuthStateChange((event,newSession)=>{
-      if(event==='SIGNED_OUT'){session=null;stop();showPanel(false);requestedScope=null;demoProfile=null;wizard('trials');}
-      if(event==='TOKEN_REFRESHED')session=newSession;
-    });
-    db.auth.getSession().then(({data})=>{if(data.session){session=data.session;void showScopes();}});
+  function getDb(){
+    if(db)return Promise.resolve(db);
+    if(dbLoad)return dbLoad;
+    dbLoad=new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src='./vendor/supabase.js';
+      const timer=setTimeout(()=>{script.remove();reject(new Error('Tiempo de espera agotado'))},12000);
+      script.onerror=()=>{clearTimeout(timer);script.remove();reject(new Error('No se pudo cargar la conexión'))};
+      script.onload=()=>{clearTimeout(timer);try{
+        db=window.supabase.createClient(config.url,config.publishableKey,{auth:{persistSession:false,detectSessionInUrl:false}});
+        db.auth.onAuthStateChange((event,newSession)=>{
+          if(event==='SIGNED_OUT'){session=null;stop();showPanel(false);requestedScope=null;demoProfile=null;wizard('trials');}
+          if(event==='TOKEN_REFRESHED')session=newSession;
+        });
+        resolve(db);
+      }catch(error){script.remove();reject(error);}};
+      document.head.append(script);
+    }).catch(error=>{dbLoad=null;throw error;});
+    return dbLoad;
   }
 })();
