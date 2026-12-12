@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const es=new Intl.DateTimeFormat('es-AR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Argentina/Buenos_Aires'});
-const stages=['VE','V2','V4','V6','V8','V10','V12'];
+const stages=['SEMILLA','VE','V2','V4','V6','V8','V10','V12'];
 const photoPattern=/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/;
 const embedded=parent!==window&&new URLSearchParams(location.search).get('embed')==='1';
 const element=(tag,s)=>{const x=document.createElement(tag);if(s)x.textContent=s;return x;};
@@ -9,7 +9,7 @@ const dialog=element('dialog');dialog.id='plant-observation';dialog.setAttribute
 const head=element('header'),title=element('h2');title.id='plant-observation-title';
 const close=element('button','Cerrar');close.type='button';close.onclick=()=>dialog.close();head.append(title,close);
 const hint=element('p');hint.className='obs-mode';const form=element('form');form.hidden=true;
-const stage=element('select');stage.append(new Option('Sin cambio de estado',''),...stages.map(x=>new Option(x,x)));
+const stage=element('select');stage.append(new Option('Sin cambio de estado',''),...stages.map(x=>new Option(x==='SEMILLA'?'Semilla (sin sembrar)':x,x)));
 
 const isoDate=new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'America/Argentina/Buenos_Aires'});
 const today=()=>{const p=Object.fromEntries(isoDate.formatToParts(new Date()).map(a=>[a.type,a.value]));return p.year+'-'+p.month+'-'+p.day;};
@@ -68,7 +68,7 @@ function showHistory(rows){
   const card=element('li'), date=new Date(row.created_at);
   const stamp=typeof row.observed_on==='string'?row.observed_on.split('-').reverse().join('/'):!Number.isNaN(date.getTime())?es.format(date):'';
   const cm=row.height_cm!==null&&row.height_cm!==undefined&&Number.isFinite(Number(row.height_cm))?' · '+heightFmt.format(Number(row.height_cm))+' cm':'';
-  card.append(element('strong',(stages.includes(row.stage)?row.stage:'Observación')+(stamp?' · '+stamp:'')+cm));
+  card.append(element('strong',(stages.includes(row.stage)?(row.stage==='SEMILLA'?'Semilla':row.stage):'Observación')+(stamp?' · '+stamp:'')+cm));
   if(typeof row.notes==='string'&&row.notes)card.append(element('p',row.notes));
   if(typeof row.photo_data==='string'&&row.photo_data.length<=140000&&photoPattern.test(row.photo_data)){const img=element('img');img.src=row.photo_data;img.alt='Foto de la planta';img.loading='lazy';card.append(img);}
   list.append(card);

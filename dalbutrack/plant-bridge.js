@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const validStages=new Set(['VE','V2','V4','V6','V8','V10','V12']);
+const validStages=new Set(['SEMILLA','VE','V2','V4','V6','V8','V10','V12']);
 const validPhoto=/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/;
 const between=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
 const valid=p=>p&&between(p.block,1,4)&&between(p.row,1,7)&&between(p.plant,1,28);
@@ -61,14 +61,15 @@ window.dalbuPlantBridge=Object.freeze({attach(frame,{db,preview}){
   busy=true;
   try{
    const row={block:d.p.block,row_no:d.p.row,plant:d.p.plant,stage,observed_on:observed,height_cm:height,notes:notes||null,photo_data:photo};
-   if(mode==='demo')records=[{...row,created_at:new Date().toISOString()},...records].slice(0,150);
+   if(mode==='demo')records=[{...row,created_at:new Date().toISOString()},...records].slice(0,6000);
    else{const {error}=await db.from(table).insert(row);if(error)throw Error();}
    post('saved',{req:d.req});void latest();
   }catch{post('save-error',{req:d.req});}
   finally{busy=false;}
  }
+ const stopBulk=window.dalbuPlantBulk?.attach(frame,{db,preview,refreshStages:latest,putDemo(rows){const stamp=new Date().toISOString();records=[...rows.map(x=>({...x,height_cm:null,photo_data:null,created_at:stamp})),...records].slice(0,6000);}});
  const onFocus=()=>void latest();
  window.addEventListener('message',receive);window.addEventListener('focus',onFocus);
- return ()=>{closed=true;records=[];if(timer)clearInterval(timer);window.removeEventListener('message',receive);window.removeEventListener('focus',onFocus);};
+ return ()=>{closed=true;stopBulk?.();records=[];if(timer)clearInterval(timer);window.removeEventListener('message',receive);window.removeEventListener('focus',onFocus);};
 }});
 })();
