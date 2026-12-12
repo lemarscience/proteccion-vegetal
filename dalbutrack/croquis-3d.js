@@ -31,6 +31,7 @@ function pointInPolygon(px,py,poly){
   return inside;
 }
 const STAGE_MODELS=Object.freeze({
+ SEMILLA:Object.freeze({seed:true,leaves:0,height:.026,reach:.072,fill:'#f0ce89',stem:'#977448'}),
  VE:Object.freeze({leaves:0,height:.125,reach:.095,fill:'#78a84b',stem:'#3f6738'}),
  V2:Object.freeze({leaves:2,height:.34,reach:.22,fill:'#648e42',stem:'#476736'}),
  V4:Object.freeze({leaves:4,height:.55,reach:.28,fill:'#59853b',stem:'#406a35'}),
@@ -39,14 +40,14 @@ const STAGE_MODELS=Object.freeze({
  V10:Object.freeze({leaves:10,height:1.17,reach:.46,fill:'#33723e',stem:'#295d37'}),
  V12:Object.freeze({leaves:12,height:1.35,reach:.52,fill:'#2a673f',stem:'#224f32'})
 });
-const UNRECORDED_MAIZE=Object.freeze({...STAGE_MODELS.VE,fill:'#76956c',stem:'#4c7254'});
+const UNRECORDED_MAIZE=STAGE_MODELS.SEMILLA;
 const compactModels=new Map(), desktopModels=new Map();
 function displayModel(stage,compact,heightCm=null){
  const base=stageModel(stage)||UNRECORDED_MAIZE;
  const cache=compact?compactModels:desktopModels;
  if(!cache.has(base))cache.set(base,Object.freeze({...base,height:base.height*(compact?.63:.88),reach:base.reach*(compact?.55:.82)}));
  const model=cache.get(base);
- return heightCm===null?model:{...model,height:clamp(heightCm*.009,.045,1.50)*(compact?.68:1)};
+ return model.seed||heightCm===null?model:{...model,height:clamp(heightCm*.009,.045,1.50)*(compact?.68:1)};
 }
 const validPosition=(b,r,n)=>Number.isInteger(b)&&b>=1&&b<=BLOCKS&&Number.isInteger(r)&&r>=1&&r<=ROWS&&Number.isInteger(n)&&n>=1&&n<=PLANTS;
 const plantNumber=(b,r,n)=>(b-1)*ROWS*PLANTS+(r-1)*PLANTS+n;
@@ -91,7 +92,8 @@ const humanDate=v=>v.split('-').reverse().join('/');
 const cmFormat=new Intl.NumberFormat('es-AR',{maximumFractionDigits:2});
 function stageLabel(b,r,n){
  const obs=observedPlant(b,r,n);
- const stage=obs?.stage?(obs.stage+(obs.observedOn?' ('+humanDate(obs.observedOn)+')':'')):'VE inicial · sin registro de estadio';
+ const stage=obs?.stage?((obs.stage==='SEMILLA'?'Semilla registrada':obs.stage)+(obs.observedOn?' ('+humanDate(obs.observedOn)+')':'')):
+   obs?'Semilla esquemática · sin registro de estadio':'Semilla inicial · sin sembrar · sin registro';
  return obs?.heightCm!=null?stage+' · '+cmFormat.format(obs.heightCm)+' cm'+(obs.heightOn?' ('+humanDate(obs.heightOn)+')':''):stage;
 }
 const coarsePointer=window.matchMedia('(pointer: coarse)');
@@ -219,6 +221,7 @@ function drawMaize(p,project,scale,hover=false){
   const stem=hover?'#96500a':m.stem, blade=hover?'#ffc63e':m.fill, shaded=hover?'#ed9b17':m.stem;
   const phase=plantPhase(p),h=m.height,lean=m.reach*.08;
   const at=(angle,lateral,rise,side=0)=>project(p.wx+Math.cos(angle)*lateral-Math.sin(angle)*side+Math.cos(phase)*lean*rise/h,rise,p.wz+Math.sin(angle)*lateral+Math.cos(angle)*side+Math.sin(phase)*lean*rise/h);
+  if(m.seed){drawKernel(p,scale,hover,false);return;}
   if(!m.leaves){
     const base=at(phase,0,0),bend=at(phase,m.reach*.27,h*.64),tip=at(phase,m.reach*.56,h),back=at(phase,-m.reach*.31,h*.58);
     ctx.beginPath();ctx.moveTo(base.x,base.y);ctx.quadraticCurveTo(bend.x,bend.y,tip.x,tip.y);ctx.quadraticCurveTo(back.x,back.y,base.x,base.y);ctx.closePath();
@@ -249,6 +252,17 @@ function aerialSprite(stage,hover){
   const art=buffer.getContext('2d');
   art.translate(96,96);art.lineCap='round';art.lineJoin='round';
   const tones=hover?['#865313','#f8b937','#ffdf73','#ffcb4a']:stage?['#245337',m.fill,'#b9d477','#3d743b']:['#486b52','#7ba078','#b7cda6','#648d64'];
+  if(m.seed){
+    const gold=art.createLinearGradient(-44,-49,42,52);gold.addColorStop(0,hover?'#fff2a1':'#fff0bb');gold.addColorStop(.49,hover?'#ffd34f':'#eecb80');gold.addColorStop(1,hover?'#e59d22':'#c69853');
+    art.beginPath();art.moveTo(-64,-10);art.bezierCurveTo(-58,-62,-21,-75,24,-66);
+    art.bezierCurveTo(58,-60,70,-39,58,-15);art.bezierCurveTo(50,11,28,35,8,52);
+    art.quadraticCurveTo(-7,69,-28,53);art.bezierCurveTo(-56,34,-68,13,-64,-10);art.closePath();
+    art.fillStyle=gold;art.fill();art.strokeStyle=hover?'#a77223':'#956a37';art.lineWidth=8;art.stroke();
+    art.beginPath();art.moveTo(-35,5);art.quadraticCurveTo(-28,27,-12,40);art.quadraticCurveTo(2,53,16,32);
+    art.quadraticCurveTo(36,5,10,3);art.quadraticCurveTo(-14,-3,-35,5);
+    art.fillStyle=hover?'#fff4a6':'#ffe9b2';art.fill();art.strokeStyle=hover?'#e5a32b':'#d5ac69';art.lineWidth=4;art.stroke();
+    aerialSprites.set(key,buffer);return buffer;
+  }
   if(!m.leaves){
     art.beginPath();art.moveTo(-31,25);art.bezierCurveTo(-40,4,-9,-52,25,-61);
     art.bezierCurveTo(18,-18,39,-5,14,23);art.quadraticCurveTo(-8,39,-31,25);art.closePath();
@@ -281,7 +295,15 @@ function aerialSprite(stage,hover){
   art.beginPath();art.arc(0,0,4.4,1.15,Math.PI*2.05);art.strokeStyle=tones[3];art.lineWidth=2.6;art.stroke();
   aerialSprites.set(key,buffer);return buffer;
 }
+function drawKernel(p,scale,hover,overhead){
+  const size=Math.max(overhead?4.5:5.2,scale*.205)*(hover?1.26:1);
+  ctx.save();ctx.translate(p.ground.x,p.ground.y);
+  if(!overhead)ctx.scale(1,.72);
+  ctx.rotate(state.yaw+plantPhase(p));
+  const src=aerialSprite(p.stage,hover);ctx.drawImage(src,-size/2,-size/2,size,size);ctx.restore();
+}
 function drawAerialMaize(p,scale,hover,compact,overall){
+  if(p.model.seed){drawKernel(p,scale,hover,true);return;}
   const model=stageModel(p.stage);
   const maturity=!model?.leaves?.70:(.80+.29*(model.leaves-2)/10);
   const reach=(overall?.103:compact?.116:.153)*scale*maturity;
@@ -362,8 +384,8 @@ function draw(){
     if(selected||isHover){ctx.beginPath();ctx.arc(mark.x,mark.y,k+4,0,Math.PI*2);ctx.fillStyle=isHover?'#ffd257a8':'#eda03571';ctx.fill();ctx.strokeStyle=isHover?'#9b4e0a':'#855216';ctx.lineWidth=isHover?2:1.3;ctx.stroke();}
     if(aerial)drawAerialMaize(p,scale,isHover||selected,compact,!state.block);
     else{
-      drawMaize(p,project,scale,isHover);
-      ctx.beginPath();ctx.arc(mark.x,mark.y,isHover?k*.7:Math.max(1,k*.65),0,Math.PI*2);ctx.fillStyle=isHover?'#ca650c':selected?'#8e4b13':p.model.stem;ctx.fill();
+      drawMaize(p,project,scale,isHover||selected);
+      if(!p.model.seed){ctx.beginPath();ctx.arc(mark.x,mark.y,isHover?k*.7:Math.max(1,k*.65),0,Math.PI*2);ctx.fillStyle=isHover?'#ca650c':selected?'#8e4b13':p.model.stem;ctx.fill();}
     }
     if(selected&&!tooltipSelection&&!hoverPoint)label({x:p.screen.x,y:p.screen.y-k-13},tag('P',p.plant),true);
   };
