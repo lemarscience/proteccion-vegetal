@@ -1,0 +1,11 @@
+
+.online-forms{width:100%;max-width:460px;margin:auto;min-width:0}
+.online-forms form{width:100%;padding:0;margin:12px 0 0}
+.online-forms [hidden],#online-demo[hidden],#online-auth[hidden],#online-enter[hidden]{display:none!important}
+.online-forms select{width:100%;min-height:40px;border:1px solid #c8d5c8;border-radius:8px;padding:6px;background:#f4f7ef;color:#183c2d}
+.dashboard{grid-template-rows:auto auto minmax(0,1fr)}
+.online-strip{display:flex;gap:8px;justify-content:space-between;font-size:12px;line-height:1.15;padding:2px 3px;color:#28523f}
+.online-strip strong{max-width:65%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#online-switch{width:max-content;color:#204b38;background:none;cursor:pointer;border:0;padding:2px 4px;text-decoration:underline}
+body:has(.dashboard[hidden]) #online-switch{display:none}
+@media(max-width:740px){.online-forms form{margin-top:8px}.online-forms .sign-submit{min-height:34px}}
