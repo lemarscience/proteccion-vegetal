@@ -6,3 +6,5 @@
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
 .croquis-embedded .top{display:none}
+
+.maize-guide{padding:8px 13px 10px;background:#fbfdf9;border:1px solid #d9e5d9;border-radius:13px;margin:0 0 13px}.maize-guide-head{display:flex;gap:5px 12px;justify-content:space-between;align-items:baseline;flex-wrap:wrap;color:#244437;font-size:.84rem}.maize-guide-head span{font-size:.71rem;color:#4c6255}.maize-guide-stages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}.maize-guide-stages figure{min-width:0;text-align:center;margin:0}.maize-guide-stages svg{display:block;margin:auto;width:min(100%,75px);height:62px}.maize-guide-stages figcaption{font-size:.72rem;font-weight:800;color:#284d3b}@media(max-width:450px){.maize-guide{padding:6px 8px}.maize-guide-stages svg{height:50px}}

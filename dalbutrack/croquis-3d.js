@@ -30,13 +30,14 @@ function pointInPolygon(px,py,poly){
   return inside;
 }
 const STAGE_MODELS=Object.freeze({
- V2:Object.freeze({leaves:2,height:.34,reach:.13,fill:'#648e42',stem:'#476736'}),
- V4:Object.freeze({leaves:4,height:.55,reach:.17,fill:'#59853b',stem:'#406a35'}),
- V6:Object.freeze({leaves:6,height:.76,reach:.20,fill:'#4a8039',stem:'#356338'}),
- V8:Object.freeze({leaves:8,height:.97,reach:.23,fill:'#3f773b',stem:'#2f633a'}),
- V10:Object.freeze({leaves:10,height:1.17,reach:.25,fill:'#33723e',stem:'#295d37'}),
- V12:Object.freeze({leaves:12,height:1.35,reach:.27,fill:'#2a673f',stem:'#224f32'})
+ V2:Object.freeze({leaves:2,height:.34,reach:.22,fill:'#648e42',stem:'#476736'}),
+ V4:Object.freeze({leaves:4,height:.55,reach:.28,fill:'#59853b',stem:'#406a35'}),
+ V6:Object.freeze({leaves:6,height:.76,reach:.34,fill:'#4a8039',stem:'#356338'}),
+ V8:Object.freeze({leaves:8,height:.97,reach:.40,fill:'#3f773b',stem:'#2f633a'}),
+ V10:Object.freeze({leaves:10,height:1.17,reach:.46,fill:'#33723e',stem:'#295d37'}),
+ V12:Object.freeze({leaves:12,height:1.35,reach:.52,fill:'#2a673f',stem:'#224f32'})
 });
+const UNRECORDED_MAIZE=Object.freeze({leaves:4,height:.49,reach:.26,fill:'#659456',stem:'#41694b'});
 const validPosition=(b,r,n)=>Number.isInteger(b)&&b>=1&&b<=BLOCKS&&Number.isInteger(r)&&r>=1&&r<=ROWS&&Number.isInteger(n)&&n>=1&&n<=PLANTS;
 const plantNumber=(b,r,n)=>(b-1)*ROWS*PLANTS+(r-1)*PLANTS+n;
 const stageModel=stage=>Object.prototype.hasOwnProperty.call(STAGE_MODELS,stage)?STAGE_MODELS[stage]:null;
@@ -58,6 +59,27 @@ const canvas=$('scene');
 const ctx=canvas.getContext('2d');
 const block=$('block'), row=$('row'), group=$('group'), plant=$('plant');
 const positionKey=$('position-key'),positionInfo=$('position-info');
+function buildMaizeGuide(){
+  const guide=$('maize-guide-stages');if(!guide)return;
+  const ns='http://www.w3.org/2000/svg';
+  const svgNode=(tag,attrs)=>{const item=document.createElementNS(ns,tag);for(const [key,value] of Object.entries(attrs))item.setAttribute(key,value);return item;};
+  for(const [stage,m] of Object.entries(STAGE_MODELS)){
+    const fig=document.createElement('figure'),cap=document.createElement('figcaption');cap.textContent=stage;
+    const svg=svgNode('svg',{viewBox:'0 0 120 120',role:'img','aria-label':'Maíz '+stage+', '+m.leaves+' hojas con collar (dibujo orientativo)'});
+    const height=27+(m.leaves-2)*6.5;
+    svg.append(svgNode('ellipse',{cx:60,cy:111,rx:31,ry:4,fill:'#e0eadf'}));
+    svg.append(svgNode('path',{d:'M59 110 Q62 '+(110-height*.5)+' 60 '+(110-height),fill:'none',stroke:m.stem,'stroke-width':m.leaves>4?'5':'3','stroke-linecap':'round'}));
+    for(let i=0;i<m.leaves;i++){
+      const t=m.leaves===1?0:i/(m.leaves-1),y=105-height*(.18+.67*t),dir=i%2===0?-1:1,l=(20+2.5*m.leaves)*(1-.34*t);
+      const src=i===0&&stage==='V2'?'Q '+(60+dir*l)+' '+(y+5)+' '+(60+dir*l*.98)+' '+(y+1):'L '+(60+dir*l)+' '+(y+2);
+      const shape='M60 '+y+' C '+(60+dir*l*.26)+' '+(y-15)+' '+(60+dir*l*.67)+' '+(y-13)+' '+(60+dir*l)+' '+(y+1)+' '+src+' Q '+(60+dir*l*.58)+' '+(y-4)+' 60 '+(y+3)+' Z';
+      svg.append(svgNode('path',{d:shape,fill:i%3===0?m.stem:m.fill,stroke:m.stem,'stroke-width':'.55'}));
+    }
+    fig.append(svg,cap);guide.append(fig);
+  }
+}
+buildMaizeGuide();
+
 const state={block:0,row:0,group:0,plant:0,yaw:INITIAL_YAW,pitch:INITIAL_PITCH,zoom:1,pointers:new Map(),paused:false,moved:false,frame:0};
 let spots=[],floors=[],recordedStages=new Map(),hoverPoint=null,tooltipSelection=false;
 const tooltipStyles=document.createElement('link');tooltipStyles.rel='stylesheet';tooltipStyles.href='./croquis-3d-tooltip.css?v=1';document.head.append(tooltipStyles);
@@ -160,25 +182,26 @@ function label(point,name,small=false){
   roundRect(x,y,width,height,small?4:8);ctx.fillStyle=small?'#eef6eeed':'#193c30f2';ctx.fill();
   ctx.fillStyle=small?'#28533c':'#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(name,x+width/2,y+height/2+.5);
 }
-function drawMaize(p,project,scale){
+function drawMaize(p,project,scale,hover=false){
   const m=p.model;
+  const stem=hover?'#96500a':m.stem, blade=hover?'#ffc63e':m.fill, shaded=hover?'#ed9b17':m.stem;
   const phase=(p.plant%2?-1:1)*(.24+(p.row%3)*.18);
-  stroke([p.ground,p.screen],m.stem,clamp(scale*.037,1.05,3.2));
+  stroke([p.ground,p.screen],stem,clamp(scale*(hover?.056:.044),1.15,4.1));
   for(let i=0;i<m.leaves;i++){
     const t=m.leaves===1?1:i/(m.leaves-1),dir=(i+p.plant+p.row)%2===0?1:-1;
     const base=m.height*(.20+.57*t),reach=m.reach*(1.13-.46*t)*(i%3===0?.88:1);
     const direction=phase+i*.17, across=Math.cos(direction),along=Math.sin(direction);
     const at=(lateral,rise,breadth=0)=>project(p.wx+across*lateral-along*breadth,rise,p.wz+along*lateral+across*breadth);
-    const width=m.height*(.128-.038*t),wing=m.reach*(.27-.10*t);
-    const start=at(0,base),peak=at(dir*reach*.53,base+m.height*.23,wing),end=at(dir*reach,base+m.height*(.14+.08*t));
+    const width=m.height*(.145-.038*t),wing=m.reach*(.22-.10*t);
+    const start=at(0,base),peak=at(dir*reach*.48,base+m.height*(.26+.05*t),wing),end=at(dir*reach,base+m.height*(.065+.08*t));
     const shoulder=at(dir*reach*.42,base+m.height*.19-width,-wing*.87),belly=at(dir*reach*.78,base+m.height*.14-width*.59,-wing*.55);
     ctx.beginPath();ctx.moveTo(start.x,start.y);
     ctx.quadraticCurveTo(peak.x,peak.y,end.x,end.y);
     ctx.quadraticCurveTo(belly.x,belly.y,shoulder.x,shoulder.y);
     ctx.quadraticCurveTo(start.x,start.y,start.x,start.y);ctx.closePath();
-    ctx.fillStyle=i%3===1?m.stem:m.fill;ctx.fill();
+    ctx.fillStyle=i%3===1?shaded:blade;ctx.fill();
     // A one-pixel outline keeps overlapping leaves legible in the lower stages.
-    ctx.lineWidth=clamp(scale*.014,.42,1.1);ctx.strokeStyle=m.stem;ctx.stroke();
+    ctx.lineWidth=clamp(scale*.018,.48,1.35);ctx.strokeStyle=stem;ctx.stroke();
   }
 }
 function draw(){
@@ -236,28 +259,23 @@ function draw(){
     }
   }
   for(const b of bs)for(const p of worldRows){
-    const wx=p.x+b.x,wz=p.z+b.z,stage=observedStage(b.block,p.row,p.plant),model=stageModel(stage);
-    const ground=project(wx,0,wz),tip=project(wx,model?model.height:.16,wz);
+    const wx=p.x+b.x,wz=p.z+b.z,stage=observedStage(b.block,p.row,p.plant),model=stageModel(stage)||UNRECORDED_MAIZE;
+    const ground=project(wx,0,wz),tip=project(wx,model.height,wz);
     spots.push({...p,wx,wz,model,screen:tip,ground,block:b.block,hit:Math.max(5,Math.min(12,scale*.12+2))});
   }
   spots.sort((a,b)=>a.screen.depth-b.screen.depth);
-  const small=!state.block||scale<35;
-  const radius=clamp(scale*.05,1.05,5.7);
-  for(const p of spots){
-    const highlight=state.block===p.block&&state.row===p.row&&(!state.group||p.group===state.group);
-    const chosen=highlight&&state.plant===p.plant;
-    const k=chosen?Math.max(3.5,radius*1.8):highlight?radius*1.27:radius;
-    if(chosen){
-      const mark=p.model?p.ground:p.screen;ctx.beginPath();ctx.arc(mark.x,mark.y,k+4,0,Math.PI*2);ctx.fillStyle='#ffce67ad';ctx.fill();
-      ctx.strokeStyle='#855216';ctx.lineWidth=1.5;ctx.stroke();
-    }
-    if(p.model)drawMaize(p,project,scale);
-    else if(!small)stroke([p.ground,p.screen],highlight?'#416b41':'#81a183',1);
-    const mark=p.model?p.ground:p.screen;
-    ctx.beginPath();ctx.arc(mark.x,mark.y,p.model&&!chosen?Math.max(1,k*.72):k,0,Math.PI*2);
-    ctx.fillStyle=chosen?'#8e4b13':highlight?'#235537':p.model?p.model.stem:p.group%2?'#3d7854':'#568770';ctx.fill();
-    if(chosen&&!tooltipSelection&&!hoverPoint)label({x:p.screen.x,y:p.screen.y-k-13},tag('P',p.plant),true);
-  }
+  const hovered=hoverPoint?spotAt(hoverPoint):null;
+  const radius=clamp(scale*.047,1,4.1);
+  const paint=(p,isHover)=>{
+    const selected=state.block===p.block&&state.row===p.row&&state.plant===p.plant;
+    const mark=p.ground,k=isHover?Math.max(radius*2.45,5.5):selected?Math.max(radius*1.8,3.5):radius;
+    if(selected||isHover){ctx.beginPath();ctx.arc(mark.x,mark.y,k+4,0,Math.PI*2);ctx.fillStyle=isHover?'#ffd257a8':'#eda03571';ctx.fill();ctx.strokeStyle=isHover?'#9b4e0a':'#855216';ctx.lineWidth=isHover?2:1.3;ctx.stroke();}
+    drawMaize(p,project,scale,isHover);
+    ctx.beginPath();ctx.arc(mark.x,mark.y,isHover?k*.7:Math.max(1,k*.65),0,Math.PI*2);ctx.fillStyle=isHover?'#ca650c':selected?'#8e4b13':p.model.stem;ctx.fill();
+    if(selected&&!tooltipSelection&&!hoverPoint)label({x:p.screen.x,y:p.screen.y-k-13},tag('P',p.plant),true);
+  };
+  for(const p of spots)if(p!==hovered)paint(p,false);
+  if(hovered)paint(hovered,true);
   for(const b of bs){
     const lead=project(b.x,0,b.z-LENGTH/2-.23);
     const far=project(b.x,0,b.z+LENGTH/2+.23);
@@ -297,14 +315,14 @@ function distance(){const [a,b]=state.pointers.values();return a&&b?Math.hypot(a
 canvas.addEventListener('pointerdown',e=>{
   if(e.pointerType==='mouse'&&e.button!==0)return;
   const point=screenPoint(e);
-  if(!state.pointers.size){state.moved=false;state.paused=false;hoverPoint=null;tooltipSelection=false;hideTooltip();}
+  if(!state.pointers.size){state.moved=false;state.paused=false;hoverPoint=null;tooltipSelection=false;hideTooltip();requestDraw();}
   state.pointers.set(e.pointerId,{...point,anchorX:point.x,anchorY:point.y});
   if(state.pointers.size>1){state.moved=true;state.paused=true;}
   try{canvas.setPointerCapture(e.pointerId);}catch{}
 });
 canvas.addEventListener('pointermove',e=>{
   const p=state.pointers.get(e.pointerId);
-  if(!p){if(e.pointerType==='mouse'||e.pointerType==='pen'){hoverPoint=screenPoint(e);tooltipSelection=false;reflectTooltip();}return;}
+  if(!p){if(e.pointerType==='mouse'||e.pointerType==='pen'){const before=hoverPoint?spotAt(hoverPoint):null;hoverPoint=screenPoint(e);tooltipSelection=false;reflectTooltip();if(before!==spotAt(hoverPoint))requestDraw();}return;}
   const point=screenPoint(e),prev=distance(),dx=point.x-p.x,dy=point.y-p.y;
   p.x=point.x;p.y=point.y;
   if(state.pointers.size>1){
@@ -332,7 +350,7 @@ canvas.addEventListener('pointerup',e=>release(e));
 canvas.addEventListener('pointercancel',e=>release(e,true));
 canvas.addEventListener('lostpointercapture',e=>release(e,true));
 
-canvas.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch'){hoverPoint=null;if(!tooltipSelection)hideTooltip();}});
+canvas.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch'){hoverPoint=null;if(!tooltipSelection)hideTooltip();requestDraw();}});
 canvas.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey)return;e.preventDefault();zoom(e.deltaY<0?1.12:1/1.12);},{passive:false});
 canvas.addEventListener('keydown',e=>{
   const amount=.12;
