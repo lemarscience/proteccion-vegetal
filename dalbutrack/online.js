@@ -30,7 +30,7 @@
     const bar=document.createElement('div');bar.className='infectivas-sketch-bar';
     const heading=document.createElement('strong');heading.textContent='Infectivas';
     const back=document.createElement('button');back.type='button';back.textContent='Volver a ensayos';
-    const frame=document.createElement('iframe');frame.title='Croquis 3D de Infectivas';frame.src='./croquis-3d.html?embed=1&v=7';
+    const frame=document.createElement('iframe');frame.title='Croquis 3D de Infectivas';frame.src='./croquis-3d.html?embed=1&v=8';
     const leave=()=>{closeSketch();preview=false;if(session)void showScopes();else{stop();showPanel(false);wizard('trials');}};
     back.addEventListener('click',leave);dialog.addEventListener('cancel',e=>{e.preventDefault();leave();});
     bar.append(heading,back);dialog.append(bar,frame);document.body.append(dialog);sketch=dialog;
