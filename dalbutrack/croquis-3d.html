@@ -6,8 +6,8 @@
 <meta name="description" content="Croquis 3D orientativo del diseño de ensayo.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
 <title>Croquis 3D · DalbuTrack</title>
-<link rel="stylesheet" href="croquis-3d.css?v=4">
-<script defer src="croquis-3d.js?v=6"></script>
+<link rel="stylesheet" href="croquis-3d.css?v=5">
+<script defer src="croquis-3d.js?v=7"></script>
 <link rel="stylesheet" href="plant-observation.css?v=1">
 <script defer src="plant-observation.js?v=1"></script>
 </head>
@@ -21,7 +21,18 @@
 <div><p class="eyebrow">INFECTIVAS · DISEÑO DEL ENSAYO</p><h1 id="title">Croquis 3D</h1><p>Recorré los cuatro bloques y ubicá cada hilera, grupo y planta.</p></div>
 <span class="note-badge">Croquis orientativo · sin asignaciones reales</span>
 </section>
-<section class="maize-guide" aria-label="Referencias de los seis estados del maíz"><div class="maize-guide-head"><strong>Maíz · referencias visuales</strong><span>Los dibujos no asignan estados al croquis.</span></div><div id="maize-guide-stages" class="maize-guide-stages"></div></section>
+<details class="maize-guide" id="maize-guide">
+<summary><strong>Guía visual del maíz</strong><span>Vista superior y estadios V2–V12</span></summary>
+<div class="maize-reference">
+<p><strong>Cómo leer los estadios.</strong> V2, V4, V6, V8, V10 y V12 indican 2, 4, 6, 8, 10 y 12 hojas con collar visible. El collar es la unión de la lámina con la vaina, junto al tallo. Si el collar no se ve, esa hoja no cuenta. <a href="https://crops.extension.iastate.edu/encyclopedia/corn-growth-stages" target="_blank" rel="noopener noreferrer">Referencia: Iowa State University</a>.</p>
+<div class="maize-reference-grid">
+<figure class="maize-reference-top"><img id="maize-reference-overhead" data-src="./referencias/maiz-vista-superior.png" width="1254" height="1254" loading="lazy" decoding="async" alt="Ilustración vista desde arriba de una planta de maíz, con hojas largas y un cogollo central.">
+<figcaption><strong>Vista superior</strong><span>Forma orientativa; no representa un estadio específico.</span><a href="./referencias/maiz-vista-superior.png" target="_blank" rel="noopener">Abrir ilustración</a></figcaption></figure>
+<figure class="maize-reference-stages"><img id="maize-reference-stages" data-src="./referencias/maiz-estados-v2-v12.png" width="1440" height="1050" loading="lazy" decoding="async" alt="Lámina ilustrada con maíz V2, V4, V6, V8, V10 y V12; cada estadio muestra sus hojas con collar señalado.">
+<figcaption><strong>Estadios vegetativos</strong><span>Los puntos indican el collar de cada hoja; los dibujos no asignan estados al croquis.</span><a href="./referencias/maiz-estados-v2-v12.png" target="_blank" rel="noopener">Abrir lámina</a></figcaption></figure>
+</div>
+</div>
+</details>
 <div class="layout">
 <section class="stage-card" aria-label="Modelo 3D">
 <div class="stage-top"><h2 id="stage-title">Vista general</h2><div class="stage-actions">
